@@ -631,5 +631,12 @@
   "bandmap.customColor": "Szín",
   "bandmap.customAdd": "Hozzáad",
   "bandmap.customDelete": "Törlés",
-  "bandmap.customOutOfBand": "Ez a frekvencia egyik sávtérkép-sávba sem esik, ezért nem fog látszani."
+  "bandmap.customOutOfBand": "Ez a frekvencia egyik sávtérkép-sávba sem esik, ezért nem fog látszani.",
+  "confirm.label": "Megerősítve",
+  "confirm.off": "ki",
+  "confirm.hint": "Csak azokat a spotokat mutatja, amelyeket legalább ennyi különböző spotter jelentett (azonos hívójel, 0,5 kHz-en belül) — a több állomás által hallott spot validált. A Spots, Bandmap, Map és a Szűrők fül közös beállítása.",
+  "confirm.globalHint": "Globális: csak a legalább N különböző spotter által megerősített spotok látszanak (azonos hívójel, ±0,5 kHz). A Spots / Bandmap / Map gyorssávjában is állítható.",
+  "alerts.minSpotters": "Megerősítve legalább",
+  "alerts.minSpottersHint": "Csak akkor szól, ha ennyi különböző spotter jelentette az állomást (azonos hívójel, ±0,5 kHz) — vagyis az N-edik beérkezésekor. Önmagában nem feltétel.",
+  "alerts.desc.minSpotters": "legalább {n} spotter jelentette"
 }

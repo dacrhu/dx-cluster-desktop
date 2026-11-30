@@ -36,6 +36,14 @@ Conditions are symmetric between the **DX** side and the **spotter** side:
 An **advanced query** field (the [query language](search-query.md)) can be added
 and is ANDed with the structured conditions.
 
+## Confirmed by N spotters
+
+A global, local-only filter at the top of the tab: **Confirmed by** keeps only
+spots whose station (same call, within 0.5 kHz) was reported by at least N
+_different_ spotters — a spot heard by several independent stations is validated.
+Skimmers count too. The same value is on the Spots, Bandmap and Map quick bars and
+it is remembered between sessions. Alert rules have their own threshold.
+
 ## Node dialects
 
 The generated command follows the target node's **Software** setting

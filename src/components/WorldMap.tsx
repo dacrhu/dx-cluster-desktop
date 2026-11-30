@@ -21,6 +21,8 @@ import {
 import { feature, mesh } from "topojson-client";
 import worldUrl from "@/assets/countries-110m.json?url";
 import { matchingAlert } from "@/lib/alerts";
+import { useAlertSpotterCounts } from "@/lib/alertCounts";
+import { spotKey } from "@/lib/confirm";
 import { modeClass, modeLabel } from "@/lib/mode";
 import { spotLonLat, type LonLat } from "@/lib/grid";
 import { antipode, inGreyline, subsolarPoint } from "@/lib/grayline";
@@ -123,6 +125,7 @@ export const WorldMap = memo(function WorldMap({
   const alertsEnabled = useCluster((s) => s.alertsEnabled);
   const alertMaxKm = useCluster((s) => s.alertMaxKm);
   const activeRules = alertsEnabled ? rules : [];
+  const spotterCounts = useAlertSpotterCounts(activeRules);
 
   const latestWwv = wwv[0];
   const latestWcy = wcy[0];
@@ -755,7 +758,14 @@ export const WorldMap = memo(function WorldMap({
             ))}
 
             {spotMarks.map(({ s, xy }) => {
-              const hit = activeRules.length && matchingAlert(s, activeRules, alertMaxKm);
+              const hit =
+                activeRules.length &&
+                matchingAlert(
+                  s,
+                  activeRules,
+                  alertMaxKm,
+                  spotterCounts?.get(spotKey(s.dx_call, s.freq_khz)),
+                );
               const cls = `wm-spot ${modeClass(s.mode)}${s.is_skimmer ? " skimmer" : ""}${
                 hit ? " alert" : ""
               }${isGrey(s) ? " grey" : ""}${ageClass(s.received_at)}`;

@@ -3,6 +3,7 @@ import { useCluster } from "@/store/useCluster";
 import { toggleIn } from "@/lib/util";
 import { ALL_BANDS, ALL_MODES } from "@/lib/types";
 import { useT } from "@/i18n";
+import { MinSpottersSelect } from "./MinSpottersSelect";
 
 /**
  * The shared quick-filter chips — band + mode inclusion — wired straight to the
@@ -64,6 +65,9 @@ export function QuickFilters() {
             </button>
           )}
         </div>
+      </div>
+      <div className="qf-group">
+        <MinSpottersSelect />
       </div>
     </>
   );

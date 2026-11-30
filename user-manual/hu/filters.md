@@ -38,6 +38,15 @@ A feltételek szimmetrikusak a **DX**-oldal és a **spotter**-oldal között:
 Hozzáadható egy **haladó lekérdezés** mező (a [keresőnyelv](search-query.md)),
 amely ÉS-kapcsolatban van a strukturált feltételekkel.
 
+## Megerősítés N spotterrel
+
+Globális, csak helyi szűrő a fül tetején: a **Megerősítve** csak azokat a spotokat
+tartja meg, amelyek állomását (azonos hívójel, 0,5 kHz-en belül) legalább N
+_különböző_ spotter jelentette — a több független állomás által hallott spot
+validált. A skimmerek is számítanak. Ugyanez az érték a Spots, Bandmap és Map
+gyorssávján is látszik, és megmarad a munkamenetek között. A riasztási
+szabályoknak saját küszöbük van.
+
 ## Node-dialektusok
 
 A generált parancs a célnode **Szoftver** beállítását követi

@@ -81,6 +81,7 @@ export interface AppSettings {
   wsjtxBind: string;
   /** Show WSJT-X-sourced spots in the spot views. */
   spotShowWsjtx: boolean;
+  spotMinSpotters: number;
   /** Auto-poll the mailbox while online and flag new mail (tab dot + toast). */
   mailWatchEnabled: boolean;
 
@@ -163,6 +164,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   wsjtxEnabled: false,
   wsjtxBind: "127.0.0.1:2237",
   spotShowWsjtx: true,
+  spotMinSpotters: 1,
   mailWatchEnabled: true,
   catEnabled: false,
   catTransport: "network",

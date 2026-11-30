@@ -5,6 +5,8 @@ import { useT } from "@/i18n";
 import { useNowTick } from "@/lib/util";
 import { useCluster } from "@/store/useCluster";
 import { matchingAlert } from "@/lib/alerts";
+import { useAlertSpotterCounts } from "@/lib/alertCounts";
+import { spotKey } from "@/lib/confirm";
 import { modeClass, modeLabel } from "@/lib/mode";
 import { SpotPopover } from "@/components/SpotPopover";
 import type { EnrichedSpot, SpotAction } from "@/lib/types";
@@ -33,6 +35,7 @@ export function SpotTable({ spots, actions }: { spots: EnrichedSpot[]; actions: 
   const alertsEnabled = useCluster((s) => s.alertsEnabled);
   const alertMaxKm = useCluster((s) => s.alertMaxKm);
   const activeRules = alertsEnabled ? alerts : [];
+  const spotterCounts = useAlertSpotterCounts(activeRules);
   const parentRef = useRef<HTMLDivElement>(null);
   useNowTick(() => parentRef.current);
   const [menu, setMenu] = useState<{ x: number; y: number; spot: EnrichedSpot } | null>(null);
@@ -135,7 +138,14 @@ export function SpotTable({ spots, actions }: { spots: EnrichedSpot[]; actions: 
         <div style={{ height: rows.getTotalSize(), position: "relative" }}>
           {rows.getVirtualItems().map((vi) => {
             const s = shown[vi.index];
-            const hit = activeRules.length ? matchingAlert(s, activeRules, alertMaxKm) : null;
+            const hit = activeRules.length
+              ? matchingAlert(
+                  s,
+                  activeRules,
+                  alertMaxKm,
+                  spotterCounts?.get(spotKey(s.dx_call, s.freq_khz)),
+                )
+              : null;
             return (
               <div
                 key={s.id}

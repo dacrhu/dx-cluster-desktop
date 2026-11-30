@@ -128,6 +128,7 @@ export const BandmapPanel = memo(function BandmapPanel({
         <label className="inline" title={tr("bandmap.regionHint")}>
           {tr("bandmap.region")}
           <select
+            className="qf-select"
             value={iaruRegion}
             onChange={(e) => {
               setIaruRegion(e.target.value);

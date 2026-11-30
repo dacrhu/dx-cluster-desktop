@@ -23,7 +23,9 @@ feed.
 The quick-filter bar (search, skimmer/WSJT-X toggles, band and mode chips) is
 **shared with Spots and Map** — see [The spot table](spots.md) and
 [the query language](search-query.md). The lanes shown are simply the bands
-present in the filtered spots.
+present in the filtered spots. The **Confirmed by** selector there keeps only
+stations reported by at least N different spotters — a quick way to cut noise
+on the fly (it is the same value as in the Filters tab).
 
 **Vertical zoom**: `Ctrl` + mouse wheel, or the slider. `1` fits the viewport;
 higher scales lane height and marker font. The setting is remembered.

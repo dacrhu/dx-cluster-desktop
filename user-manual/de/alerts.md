@@ -60,6 +60,11 @@ Präfix-Feld oder die erweiterte Abfrage.
 Die Regeln verwenden das Ein-offen-**Akkordeon**; eine Regel hinzuzufügen öffnet
 nur die neue.
 
+Die Auswahl **Bestätigt von mindestens** in einer Regel lässt sie erst auslösen,
+wenn so viele _verschiedene_ Spotter die Station gemeldet haben (gleiches
+Rufzeichen, ±0,5 kHz) — also beim N-ten Report. Allein ist das keine Bedingung;
+die Zeilenfärbung folgt demselben Prinzip.
+
 ## Tipps
 
 - Nutze die erweiterte Abfrage für alles, was die Chips nicht ausdrücken können,

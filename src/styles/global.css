@@ -722,6 +722,25 @@ button.chip {
   font-size: 12px;
   border-radius: 10px;
 }
+/* Quick-bar dropdowns (confirmed-by, IARU region) sized like the Markers chip. */
+select.qf-select {
+  /* Drop the native (GTK) widget — it ignores padding and renders taller than
+     the chips. A CSS triangle replaces its arrow. */
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 2px 18px 2px 7px;
+  font-size: 12px;
+  line-height: inherit;
+  border-radius: 10px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+    linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 10px) 55%,
+    calc(100% - 6px) 55%;
+  background-size: 4px 4px;
+  background-repeat: no-repeat;
+}
 /* Two-/three-way toggle drawn as one joined pill so the options read as a set. */
 .seg-field {
   display: inline-flex;

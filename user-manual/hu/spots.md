@@ -24,6 +24,9 @@ A táblázat feletti sáv **közös a Sávtérképpel és a Térképpel**:
 - **Keresőmező** — a [keresőnyelv](search-query.md), egy **?** buborékkal, amely
   dokumentálja.
 - **Skimmer** és **WSJT-X** kapcsolók — e spot-források mutatása/elrejtése.
+- **Megerősítve** — csak azokat a spotokat mutatja, amelyeket legalább 2 / 3 / 4 / 5
+  különböző spotter jelentett (azonos hívójel, 0,5 kHz-en belül); „ki” = minden.
+  Ugyanaz a beállítás, mint a Szűrők fülön.
 - **Sávcímkék** és **Módcímkék** — kattints a bevonáshoz; üres = „mind”. A
   sávlista a feedben ténylegesen jelen lévő sávokból épül fel.
 

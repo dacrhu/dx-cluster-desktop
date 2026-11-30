@@ -631,5 +631,12 @@
   "bandmap.customColor": "Farbe",
   "bandmap.customAdd": "Hinzufügen",
   "bandmap.customDelete": "Entfernen",
-  "bandmap.customOutOfBand": "Diese Frequenz liegt in keinem Bandmap-Band und wird daher nicht angezeigt."
+  "bandmap.customOutOfBand": "Diese Frequenz liegt in keinem Bandmap-Band und wird daher nicht angezeigt.",
+  "confirm.label": "Bestätigt von",
+  "confirm.off": "aus",
+  "confirm.hint": "Zeigt nur Spots, die von mindestens so vielen verschiedenen Spottern gemeldet wurden (gleiches Rufzeichen, innerhalb 0,5 kHz) — ein von mehreren Stationen gehörter Spot gilt als bestätigt. Gemeinsame Einstellung für Spots, Bandmap, Karte und Filter-Tab.",
+  "confirm.globalHint": "Global: nur Spots anzeigen, die von mindestens N verschiedenen Spottern bestätigt wurden (gleiches Rufzeichen, ±0,5 kHz). Auch in der Schnellleiste von Spots / Bandmap / Karte einstellbar.",
+  "alerts.minSpotters": "Bestätigt von mindestens",
+  "alerts.minSpottersHint": "Löst erst aus, wenn so viele verschiedene Spotter die Station gemeldet haben (gleiches Rufzeichen, ±0,5 kHz) — also beim N-ten. Allein keine Bedingung.",
+  "alerts.desc.minSpotters": "von ≥ {n} Spottern gemeldet"
 }

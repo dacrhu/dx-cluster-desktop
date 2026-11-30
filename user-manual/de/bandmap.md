@@ -25,7 +25,9 @@ Spot-Feed gesteuert.
 Die Schnellfilter-Leiste (Suche, Skimmer-/WSJT-X-Schalter, Band- und Mode-Chips)
 ist **mit Spots und Karte geteilt** — siehe [Die Spot-Tabelle](spots.md) und
 [die Suchsprache](search-query.md). Die gezeigten Bahnen sind einfach die Bänder,
-die in den gefilterten Spots vorhanden sind.
+die in den gefilterten Spots vorhanden sind. Die Auswahl **Bestätigt von** behält
+nur Stationen, die von mindestens N verschiedenen Spottern gemeldet wurden — ein
+schneller Weg, Rauschen unterwegs zu reduzieren (derselbe Wert wie im Filter-Tab).
 
 **Vertikaler Zoom**: `Strg` + Mausrad oder der Regler. `1` passt in den
 Viewport; höher skaliert Bahnhöhe und Marker-Schrift. Die Einstellung wird

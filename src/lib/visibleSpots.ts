@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { useCluster } from "@/store/useCluster";
 import { compileQuery, type SpotPredicate } from "./query";
 import { spotPasses } from "./filter";
+import { filterConfirmed } from "./confirm";
 import { useFrozenWhenInactive } from "./util";
 import type { EnrichedSpot, Mode, SpotFilter } from "./types";
 
@@ -15,6 +16,8 @@ interface FilterInputs {
   filtersEnabled: boolean;
   /** Global age cap in minutes; 0 = off. */
   maxAgeMin: number;
+  /** Confirmed-by-N-distinct-spotters threshold; 1 = off. */
+  minSpotters: number;
 }
 
 /** The shared spot pipeline — skimmer / WSJT-X toggles, quick-filter band + mode
@@ -22,7 +25,10 @@ interface FilterInputs {
  *  age cap. Pure, so both hooks below share exactly one implementation. */
 function applySpotFilters(spots: EnrichedSpot[], o: FilterInputs): EnrichedSpot[] {
   const cutoff = o.maxAgeMin > 0 ? Date.now() / 1000 - o.maxAgeMin * 60 : 0;
-  return spots.filter((s) => {
+  // Validation count runs on the age-capped set, before the other filters, so it
+  // doesn't depend on the skimmer toggle / search.
+  const base = cutoff ? spots.filter((s) => s.received_at >= cutoff) : spots;
+  return filterConfirmed(base, o.minSpotters).filter((s) => {
     if (cutoff && s.received_at < cutoff) return false;
     if (!o.showSkimmer && s.is_skimmer) return false;
     if (!o.showWsjtx && s.node_id === "wsjtx") return false;
@@ -58,6 +64,7 @@ export function useVisibleSpots(active = true): EnrichedSpot[] {
   const showWsjtx = useCluster((s) => s.spotShowWsjtx);
   const maxAgeMin = useCluster((s) => s.spotMaxAgeMin);
   const ageTick = useCluster((s) => s.ageTick);
+  const minSpotters = useCluster((s) => s.spotMinSpotters);
   const pred = useMemo(() => compileQuery(query), [query]);
 
   return useMemo(() => {
@@ -71,6 +78,7 @@ export function useVisibleSpots(active = true): EnrichedSpot[] {
       filters,
       filtersEnabled,
       maxAgeMin,
+      minSpotters,
     });
   }, [
     spots,
@@ -82,6 +90,7 @@ export function useVisibleSpots(active = true): EnrichedSpot[] {
     filters,
     filtersEnabled,
     maxAgeMin,
+    minSpotters,
     ageTick,
   ]);
 }
@@ -104,6 +113,7 @@ export function useTrendSpots(active = true): EnrichedSpot[] {
   const showSkimmer = useCluster((s) => s.spotShowSkimmer);
   const showWsjtx = useCluster((s) => s.spotShowWsjtx);
   const ageTick = useCluster((s) => s.ageTick);
+  const minSpotters = useCluster((s) => s.spotMinSpotters);
   const pred = useMemo(() => compileQuery(query), [query]);
 
   return useMemo(() => {
@@ -117,6 +127,18 @@ export function useTrendSpots(active = true): EnrichedSpot[] {
       filters,
       filtersEnabled,
       maxAgeMin: 0,
+      minSpotters,
     });
-  }, [spots, bands, modes, pred, showSkimmer, showWsjtx, filters, filtersEnabled, ageTick]);
+  }, [
+    spots,
+    bands,
+    modes,
+    pred,
+    showSkimmer,
+    showWsjtx,
+    filters,
+    filtersEnabled,
+    minSpotters,
+    ageTick,
+  ]);
 }

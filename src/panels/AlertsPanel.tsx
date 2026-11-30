@@ -1,3 +1,4 @@
+import { MIN_SPOTTERS_OPTIONS } from "@/lib/confirm";
 import { useCluster } from "@/store/useCluster";
 import { useShallow } from "zustand/react/shallow";
 import { patchSettings, saveAlertHits } from "@/lib/persist";
@@ -342,6 +343,21 @@ export const AlertsPanel = memo(function AlertsPanel({ onGoToSpots }: { onGoToSp
                           />
                           <span className="field-hint">{tr("alerts.queryHint")}</span>
                         </label>
+
+                        <label className="inline">
+                          <span>{tr("alerts.minSpotters")}</span>
+                          <select
+                            value={a.minSpotters ?? 1}
+                            onChange={(e) => update(i, { minSpotters: Number(e.target.value) })}
+                          >
+                            {MIN_SPOTTERS_OPTIONS.map((v) => (
+                              <option key={v} value={v}>
+                                {v === 1 ? tr("confirm.off") : `≥ ${v}`}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                        <p className="field-hint">{tr("alerts.minSpottersHint")}</p>
 
                         <div className="field">
                           <span>{tr("alerts.bands")}</span>

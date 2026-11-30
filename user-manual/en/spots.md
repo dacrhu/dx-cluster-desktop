@@ -24,6 +24,9 @@ The bar above the table is **shared with the Bandmap and Map**:
 - **Search box** — the [query language](search-query.md), with a **?** popover
   documenting it.
 - **Skimmer** and **WSJT-X** toggles — show/hide those spot sources.
+- **Confirmed by** — show only spots reported by at least 2 / 3 / 4 / 5 different
+  spotters (same call within 0.5 kHz); "off" = everything. Same setting as in the
+  Filters tab.
 - **Band chips** and **Mode chips** — click to include; empty means "all". The
   band list is built from the bands actually present in the feed.
 

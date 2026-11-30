@@ -52,6 +52,9 @@ Runs on **Windows, macOS and Linux**. Free and open source (MIT).
   feed, scoped to spotters on your own continent so it reflects what's workable
   from where you are. See at a glance that 40 m is opening to Europe while 15 m
   to North America fades.
+- **Trust only what several stations hear.** A "confirmed by ≥ N spotters" filter
+  (global, on the Spots / Bandmap / Map quick bars, and as an alert-rule condition)
+  hides one-off spots nobody else can corroborate.
 - **Alerts that find the DX for you.** Watch lists → desktop notification + sound,
   a logged hit list, live-row tinting. Match by prefix, or by an exact
   callsign list (for hunting specific stations, e.g. an awards chase) that

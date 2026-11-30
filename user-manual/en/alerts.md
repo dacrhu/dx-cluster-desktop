@@ -54,6 +54,10 @@ open-ended.
 
 Rules use the one-open **accordion**; adding a rule opens just the new one.
 
+The **Confirmed by at least** selector in a rule makes it fire only once that many
+_different_ spotters reported the station (same call, ±0.5 kHz) — i.e. on the
+N-th report. It is not a condition on its own, and rows tint the same way.
+
 ## Tips
 
 - Use the advanced query for anything the chips can't express, e.g.

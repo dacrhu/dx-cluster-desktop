@@ -631,5 +631,12 @@
   "bandmap.customColor": "Colour",
   "bandmap.customAdd": "Add",
   "bandmap.customDelete": "Remove",
-  "bandmap.customOutOfBand": "That frequency is outside every Bandmap lane, so it won't be shown."
+  "bandmap.customOutOfBand": "That frequency is outside every Bandmap lane, so it won't be shown.",
+  "confirm.label": "Confirmed by",
+  "confirm.off": "off",
+  "confirm.hint": "Show only spots reported by at least this many different spotters (same call, within 0.5 kHz) — a spot heard by several stations is validated. Shared by Spots, Bandmap, Map and the Filters tab.",
+  "confirm.globalHint": "Global: show only spots confirmed by at least N different spotters (same call, ±0.5 kHz). Also available in the Spots / Bandmap / Map quick bars.",
+  "alerts.minSpotters": "Confirmed by at least",
+  "alerts.minSpottersHint": "Fires only once this many different spotters reported the station (same call, ±0.5 kHz) — i.e. when the Nth one arrives. Not a condition on its own.",
+  "alerts.desc.minSpotters": "reported by ≥ {n} spotters"
 }

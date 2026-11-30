@@ -24,7 +24,9 @@ teljes egészében a spot-feedből vezérelve.
 A gyorsszűrő-sáv (keresés, skimmer/WSJT-X kapcsolók, sáv- és módcímkék) **közös
 a Spotokkal és a Térképpel** — lásd [A spot-táblázat](spots.md) és
 [a keresőnyelv](search-query.md). A megjelenített sávok egyszerűen a szűrt
-spotokban jelen lévő sávok.
+spotokban jelen lévő sávok. A **Megerősítve** választó csak azokat az állomásokat
+hagyja meg, amelyeket legalább N különböző spotter jelentett — gyors zajcsökkentés
+menet közben (ugyanaz az érték, mint a Szűrők fülön).
 
 **Függőleges nagyítás**: `Ctrl` + egérgörgő, vagy a csúszka. Az `1` a nézetablakhoz
 illeszt; a magasabb érték a sáv magasságát és a jelölő betűméretét skálázza. A

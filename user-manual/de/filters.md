@@ -39,6 +39,15 @@ symmetrisch:
 Ein Feld **erweiterte Abfrage** (die [Suchsprache](search-query.md)) kann
 hinzugefügt werden und wird mit den strukturierten Bedingungen UND-verknüpft.
 
+## Bestätigung durch N Spotter
+
+Ein globaler, nur lokaler Filter oben im Tab: **Bestätigt von** behält nur Spots,
+deren Station (gleiches Rufzeichen, innerhalb 0,5 kHz) von mindestens N
+_verschiedenen_ Spottern gemeldet wurde — ein von mehreren unabhängigen Stationen
+gehörter Spot gilt als bestätigt. Skimmer zählen mit. Derselbe Wert steht in den
+Schnellleisten von Spots, Bandmap und Karte und bleibt zwischen Sitzungen erhalten.
+Alarmregeln haben eine eigene Schwelle.
+
 ## Node-Dialekte
 
 Der erzeugte Befehl folgt der Einstellung **Software** des Zielnodes

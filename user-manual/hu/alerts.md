@@ -59,6 +59,11 @@ bármire, amit nem egy zárt lista fed le.
 A szabályok az egy-nyitva **akkordeont** használják; egy szabály hozzáadása csak
 az újat nyitja meg.
 
+A szabály **Megerősítve legalább** választója azt éri el, hogy csak akkor szóljon,
+ha ennyi _különböző_ spotter jelentette az állomást (azonos hívójel, ±0,5 kHz) —
+vagyis az N-edik jelentésnél. Önmagában nem feltétel, a sorok színezése is így
+működik.
+
 ## Tippek
 
 - Használd a haladó lekérdezést bármihez, amit a címkék nem tudnak kifejezni,

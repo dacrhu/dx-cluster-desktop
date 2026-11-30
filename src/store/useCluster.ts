@@ -154,6 +154,8 @@ interface ClusterStore {
   wsjtxStatus: string;
   /** Show WSJT-X-sourced spots (`node_id === "wsjtx"`) in the spot views. */
   spotShowWsjtx: boolean;
+  /** Show only spots reported by >= N distinct spotters (1 = off). */
+  spotMinSpotters: number;
 
   // --- CAT (rig control) ---
   catEnabled: boolean;
@@ -289,6 +291,7 @@ interface ClusterStore {
   setWsjtxBind: (bind: string) => void;
   setWsjtxStatus: (status: string) => void;
   setSpotShowWsjtx: (on: boolean) => void;
+  setSpotMinSpotters: (n: number) => void;
   setCatEnabled: (on: boolean) => void;
   setCatTransport: (t: "network" | "serial") => void;
   setCatHost: (h: string) => void;
@@ -391,6 +394,7 @@ export const useCluster = create<ClusterStore>((set) => ({
   wsjtxBind: "127.0.0.1:2237",
   wsjtxStatus: "off",
   spotShowWsjtx: true,
+  spotMinSpotters: 1,
   catEnabled: false,
   catTransport: "network",
   catHost: "127.0.0.1",
@@ -566,6 +570,7 @@ export const useCluster = create<ClusterStore>((set) => ({
   setWsjtxBind: (wsjtxBind) => set({ wsjtxBind }),
   setWsjtxStatus: (wsjtxStatus) => set({ wsjtxStatus }),
   setSpotShowWsjtx: (spotShowWsjtx) => set({ spotShowWsjtx }),
+  setSpotMinSpotters: (spotMinSpotters) => set({ spotMinSpotters }),
   setCatEnabled: (catEnabled) => set({ catEnabled }),
   setCatTransport: (catTransport) => set({ catTransport }),
   setCatHost: (catHost) => set({ catHost }),

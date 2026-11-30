@@ -26,6 +26,9 @@ export interface AlertRule {
   /** Optional advanced query — the same mini-language as the Spots search box
    *  (`re:/MM$`, `age<15`, `dx:HA OR dx:OM`, …). ANDed with the fields above. */
   query?: string;
+  /** Only fire once this many distinct spotters reported the station (±0.5 kHz).
+   *  Undefined / 1 = no requirement. Not a condition on its own. */
+  minSpotters?: number;
 }
 
 /** A spot that fired an alert — kept in a log so it isn't lost when the live
@@ -53,6 +56,7 @@ export function emptyAlert(): AlertRule {
     continents: [],
     matchSpotter: false,
     query: "",
+    minSpotters: 1,
   };
 }
 
@@ -86,19 +90,31 @@ export function describeAlert(rule: AlertRule): string {
   if (rule.modes.length) parts.push(t("alerts.desc.mode", { v: rule.modes.join(" / ") }));
   if (rule.query?.trim()) parts.push(t("alerts.desc.query", { v: rule.query.trim() }));
   if (parts.length === 0) return t("alerts.desc.never");
+  if ((rule.minSpotters ?? 1) > 1)
+    parts.push(t("alerts.desc.minSpotters", { n: rule.minSpotters! }));
   return parts.join(t("alerts.desc.and"));
 }
 
 /** The first enabled rule `spot` matches, or `null`. Used to tint live rows. */
-export function matchingAlert(spot: EnrichedSpot, rules: AlertRule[], maxKm = 0): AlertRule | null {
-  for (const r of rules) if (alertMatches(spot, r, maxKm)) return r;
+export function matchingAlert(
+  spot: EnrichedSpot,
+  rules: AlertRule[],
+  maxKm = 0,
+  spotterCount?: number,
+): AlertRule | null {
+  for (const r of rules) if (alertMatches(spot, r, maxKm, spotterCount)) return r;
   return null;
 }
 
 /** True if `spot` satisfies every non-empty condition of `rule`. `maxKm` is the
  *  global distance cap (0 = off): the spotter must lie within that great-circle
  *  distance of the QTH — if nobody near you hears the DX, you probably won't either. */
-export function alertMatches(spot: EnrichedSpot, rule: AlertRule, maxKm = 0): boolean {
+export function alertMatches(
+  spot: EnrichedSpot,
+  rule: AlertRule,
+  maxKm = 0,
+  spotterCount?: number,
+): boolean {
   if (!rule.enabled) return false;
   const call = rule.matchSpotter ? spot.spotter_base : spot.dx_call;
   const info = rule.matchSpotter ? spot.by : spot.dx;
@@ -126,6 +142,9 @@ export function alertMatches(spot: EnrichedSpot, rule: AlertRule, maxKm = 0): bo
     return false;
   if (maxKm > 0 && !(spot.by?.distance_km != null && spot.by.distance_km <= maxKm)) return false;
   if (query && !rulePredicate(query)(spot)) return false;
+  // `spotterCount` undefined = caller doesn't know (requirement skipped).
+  if ((rule.minSpotters ?? 1) > 1 && spotterCount !== undefined && spotterCount < rule.minSpotters!)
+    return false;
 
   return true;
 }

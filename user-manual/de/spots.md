@@ -25,6 +25,9 @@ Die Leiste über der Tabelle ist **mit Bandmap und Karte geteilt**:
 - **Suchfeld** — die [Suchsprache](search-query.md), mit einem **?**-Popover,
   das sie dokumentiert.
 - **Skimmer**- und **WSJT-X**-Schalter — diese Spot-Quellen ein-/ausblenden.
+- **Bestätigt von** — zeigt nur Spots, die von mindestens 2 / 3 / 4 / 5 verschiedenen
+  Spottern gemeldet wurden (gleiches Rufzeichen innerhalb 0,5 kHz); „aus“ = alles.
+  Dieselbe Einstellung wie im Filter-Tab.
 - **Band-Chips** und **Mode-Chips** — zum Einschließen klicken; leer bedeutet
   „alle“. Die Bandliste wird aus den tatsächlich im Feed vorhandenen Bändern
   gebildet.

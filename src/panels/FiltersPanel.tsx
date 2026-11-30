@@ -1,3 +1,4 @@
+import { MinSpottersSelect } from "@/components/MinSpottersSelect";
 import { memo, useEffect, useState } from "react";
 import { useCluster, useOnlineId } from "@/store/useCluster";
 import { useShallow } from "zustand/react/shallow";
@@ -157,6 +158,10 @@ export const FiltersPanel = memo(function FiltersPanel() {
         <button className="primary" onClick={add}>
           {tr("filters.addRule")}
         </button>
+      </div>
+      <div className="preview-row">
+        <MinSpottersSelect />
+        <span className="muted">{tr("confirm.globalHint")}</span>
       </div>
       <p className="muted">
         {tr("filters.intro")} {tr("filters.nodeIntro")}
