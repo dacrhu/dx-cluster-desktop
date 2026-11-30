@@ -12,6 +12,8 @@ every entry should already read the way it will appear there.
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-11-30
+
 - New **Confirmed by** filter: show only spots reported by at least 2–5 different spotters (same call within 0.5 kHz). Set it globally in the Filters tab or on the fly in the Spots, Bandmap and Map quick bars (one shared value), and use it per alert rule so an alert fires only once enough spotters have heard the station.
 
 ## [1.11.3] - 2026-11-26
