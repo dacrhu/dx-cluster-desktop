@@ -320,6 +320,12 @@ export function App() {
       c().setMapGreyline(settings.mapGreyline ?? false);
       c().setMapGreylineWidth(settings.mapGreylineWidth ?? 9);
       c().setMapAurora(settings.mapAurora ?? false);
+      c().setMapBackground(settings.mapBackground === "detailed" ? "detailed" : "silhouette");
+      c().setMapCqZones(settings.mapCqZones ?? false);
+      c().setMapItuZones(settings.mapItuZones ?? false);
+      c().setMapItuRegions(settings.mapItuRegions ?? false);
+      c().setMapGrid(settings.mapGrid ?? false);
+      c().setMapTimezones(settings.mapTimezones ?? false);
       c().setMapCondHud(settings.mapCondHud ?? true);
       c().setAnnHideNodeAds(settings.annHideNodeAds ?? true);
       c().setAnnCollapseRepeats(settings.annCollapseRepeats ?? true);

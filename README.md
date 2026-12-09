@@ -47,6 +47,9 @@ Runs on **Windows, macOS and Linux**. Free and open source (MIT).
   **"is the band open from my QTH?"** layer for any band (it follows your radio's band via CAT), band openings, a bearing
   rose, and a **"who is hearing me right now"** layer. A **band × hour forecast
   grid** to any target country (VOACAP-style estimate) lives on the Propagation tab.
+  Switchable reference overlays too: **Maidenhead grid**, **CQ zones**, **ITU zones**,
+  **ITU regions** and **time zones** — plus a **detailed background** with town names
+  (pick it from the Layers menu) so you can tell where a locator square really is.
 - **A band-activity matrix.** A band × continent grid with a sparkline and
   rising/falling trend in every cell — a 15-minute moving average of the spot
   feed, scoped to spotters on your own continent so it reflects what's workable
@@ -228,7 +231,9 @@ costs one 304).
   sourced from GIRO and INGV. Fetched on demand, in memory only.
 - **RBN skimmer positions** — distilled from the public skimmer status list at
   [reversebeacon.net](https://www.reversebeacon.net/).
-- Natural Earth 110m country outline for the map.
+- Natural Earth 110m country outline and 10m time zones (public domain) for the map.
+- **Place names** for the map's detailed background — [GeoNames](https://www.geonames.org/) `cities1000` (CC BY 4.0).
+- **CQ / ITU zone polygons** — from [HB9HIL/hamradio-zones-geojson](https://github.com/HB9HIL/hamradio-zones-geojson) (MIT), simplified for the map.
 
 Thank you all.
 

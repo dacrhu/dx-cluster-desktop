@@ -35,6 +35,18 @@ export function MapLayers({
   const setGreyWidth = useCluster((s) => s.setMapGreylineWidth);
   const auroraOn = useCluster((s) => s.mapAurora);
   const setAurora = useCluster((s) => s.setMapAurora);
+  const cqOn = useCluster((s) => s.mapCqZones);
+  const setCq = useCluster((s) => s.setMapCqZones);
+  const ituOn = useCluster((s) => s.mapItuZones);
+  const setItu = useCluster((s) => s.setMapItuZones);
+  const regionsOn = useCluster((s) => s.mapItuRegions);
+  const setRegions = useCluster((s) => s.setMapItuRegions);
+  const gridOn = useCluster((s) => s.mapGrid);
+  const setGrid = useCluster((s) => s.setMapGrid);
+  const tzOn = useCluster((s) => s.mapTimezones);
+  const setTz = useCluster((s) => s.setMapTimezones);
+  const background = useCluster((s) => s.mapBackground);
+  const setBackground = useCluster((s) => s.setMapBackground);
   const condHud = useCluster((s) => s.mapCondHud);
   const setCondHud = useCluster((s) => s.setMapCondHud);
   const bandRoseOn = useCluster((s) => s.mapBandRose);
@@ -105,6 +117,11 @@ export function MapLayers({
       mufOn,
       pathOpenOn,
       openingsOn,
+      cqOn,
+      ituOn,
+      regionsOn,
+      gridOn,
+      tzOn,
     ].filter(Boolean).length + (reachOnly ? 1 : 0);
 
   return (
@@ -201,9 +218,31 @@ export function MapLayers({
 
           <h4>{tr("map.grpReference")}</h4>
           <div className="ml-grid">
+            <label className="inline ml-row ml-full">
+              {tr("map.background")}
+              <select
+                value={background}
+                onChange={(e) => {
+                  const v = e.target.value === "detailed" ? "detailed" : "silhouette";
+                  setBackground(v);
+                  void patchSettings({ mapBackground: v });
+                }}
+              >
+                <option value="silhouette">{tr("map.bgSilhouette")}</option>
+                <option value="detailed">{tr("map.bgDetailed")}</option>
+              </select>
+            </label>
+            {background === "detailed" && (
+              <span className="hint ml-full">{tr("map.bgCredit")}</span>
+            )}
             {row(grayline, setGrayline, tr("map.grayline"), "mapGrayline")}
             {row(labels, setLabels, tr("map.prefixes"), "mapLabels")}
             {row(arcs, setArcs, tr("map.arcs"), "mapArcs")}
+            {row(gridOn, setGrid, tr("map.grid"), "mapGrid")}
+            {row(cqOn, setCq, tr("map.cqZones"), "mapCqZones")}
+            {row(ituOn, setItu, tr("map.ituZones"), "mapItuZones")}
+            {row(regionsOn, setRegions, tr("map.ituRegions"), "mapItuRegions")}
+            {row(tzOn, setTz, tr("map.timezones"), "mapTimezones")}
           </div>
 
           <h4>{tr("map.grpSpots")}</h4>

@@ -24,6 +24,19 @@ kannst du wählen:
 - **Entfernungsringe** und **Großkreisbögen** von deinem QTH (Schalter).
 - **DXCC-Präfix-Labels** — schwache Länderpräfixe, bei Bedarf ausgedünnt, damit
   die Karte lesbar bleibt.
+- **Hintergrund** (Layer-Popover): **Silhouette** (Standard, schlichte
+  Landumrisse) oder **Detailliert (Orte)** — Stadt- und Ortsnamen aus GeoNames
+  auf der Karte, nach Zoom ausgedünnt (zuerst große Städte; ganz nah auch Orte ab
+  1 000 Einwohnern), damit du siehst, wo ein Locator-Quadrat tatsächlich liegt.
+  Funktioniert in beiden Projektionen und offline.
+- **Zonen & Raster** (Layer-Popover, standardmäßig alle aus, beliebig
+  kombinierbar): **Raster** — das Maidenhead-(QRA-)Locator-Raster: herausgezoomt
+  Felder (`JN`), beim Hineinzoomen Quadrate (`JN97`), ganz nah Subquadrate (`JN97pm`, volle 6 Zeichen),
+  jeweils beschriftet, solange Platz ist; **CQ-Zonen** (1–40, bernsteinfarben)
+  und **ITU-Zonen** (1–90, violett, gestrichelt) mit ihren Nummern; **ITU-Regionen**
+  — Region 1 / 2 / 3 als schwache Farbflächen (Grenzen nach der ITU-Vollzugsordnung,
+  im Pazifik vereinfacht); **Zeitzonen** — Gebiete mit UTC-Offset und `UTC±h`-Label.
+  Labels werden ausgedünnt und erscheinen beim Hineinzoomen.
 - **„Meldungen über mich“** — siehe unten.
 
 ## Ausbreitungs-Layer (Karten-Schnellleiste)

@@ -27,6 +27,8 @@ import { modeClass, modeLabel } from "@/lib/mode";
 import { spotLonLat, type LonLat } from "@/lib/grid";
 import { antipode, inGreyline, subsolarPoint } from "@/lib/grayline";
 import { auroraOvals } from "@/lib/aurora";
+import { MapZones } from "@/components/MapZones";
+import { MapPlaces } from "@/components/MapPlaces";
 import {
   interpolateMuf,
   mufAt,
@@ -61,6 +63,7 @@ type GeoAny = any;
 interface WorldData {
   land: GeoAny;
   borders: GeoAny;
+  countries: GeoAny;
 }
 let worldCache: WorldData | null = null;
 async function loadWorld(): Promise<WorldData> {
@@ -68,6 +71,7 @@ async function loadWorld(): Promise<WorldData> {
   const topo = (await (await fetch(worldUrl)).json()) as GeoAny;
   worldCache = {
     land: feature(topo, topo.objects.land),
+    countries: feature(topo, topo.objects.countries),
     borders: mesh(topo, topo.objects.countries, (a: GeoAny, b: GeoAny) => a !== b),
   };
   return worldCache;
@@ -206,7 +210,7 @@ export const WorldMap = memo(function WorldMap({
       const mx = e.clientX - rect.left;
       const my = e.clientY - rect.top;
       setView((v) => {
-        const k = clamp(v.k * (e.deltaY < 0 ? 1.2 : 1 / 1.2), 0.7, 16);
+        const k = clamp(v.k * (e.deltaY < 0 ? 1.2 : 1 / 1.2), 0.7, 600);
         const s = k / v.k;
         return { k, x: mx - s * (mx - v.x), y: my - s * (my - v.y) };
       });
@@ -679,6 +683,18 @@ export const WorldMap = memo(function WorldMap({
             <path className="wm-graticule" d={path(GRATICULE)} />
             {world && <path className="wm-land" d={path(world.land)} />}
             {world && <path className="wm-borders" d={path(world.borders)} />}
+
+            {projection && (
+              <MapZones
+                projection={projection}
+                view={view}
+                w={w}
+                h={h}
+                countries={world?.countries ?? null}
+              />
+            )}
+
+            {projection && <MapPlaces projection={projection} view={view} w={w} h={h} />}
 
             {nightPath && <path className="wm-night" d={nightPath} />}
             {greyBandPath && <path className="wm-greyband" d={greyBandPath} />}

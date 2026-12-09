@@ -62,6 +62,12 @@ export interface AppSettings {
   mapGreyline: boolean;
   mapGreylineWidth: number;
   mapAurora: boolean;
+  mapBackground: "silhouette" | "detailed";
+  mapCqZones: boolean;
+  mapItuZones: boolean;
+  mapItuRegions: boolean;
+  mapGrid: boolean;
+  mapTimezones: boolean;
   mapCondHud: boolean;
   mapBandRose: boolean;
   mapMuf: boolean;
@@ -151,6 +157,12 @@ const DEFAULT_SETTINGS: AppSettings = {
   mapGreyline: false,
   mapGreylineWidth: 9,
   mapAurora: false,
+  mapBackground: "silhouette",
+  mapCqZones: false,
+  mapItuZones: false,
+  mapItuRegions: false,
+  mapGrid: false,
+  mapTimezones: false,
   mapCondHud: true,
   mapBandRose: false,
   mapMuf: false,

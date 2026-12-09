@@ -3429,3 +3429,146 @@ button.chip.active {
 .bandmap-lane.linear {
   max-width: 460px;
 }
+
+/* Zones & grid reference overlays (MapZones) */
+.wm-zone-line,
+.wm-tz-line,
+.wm-locator-line,
+.wm-region {
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.wm-zone-line {
+  fill: none;
+  stroke-width: 1;
+}
+.wm-zone-line.cq {
+  stroke: #d97706;
+  stroke-opacity: 0.8;
+}
+.wm-zone-line.itu {
+  stroke: #8b5cf6;
+  stroke-opacity: 0.75;
+  stroke-dasharray: 5 3;
+}
+.wm-tz-fill {
+  stroke: none;
+  pointer-events: none;
+}
+.wm-tz-fill.a {
+  fill: rgba(20, 184, 166, 0.1);
+}
+.wm-tz-fill.b {
+  fill: rgba(20, 184, 166, 0.03);
+}
+.wm-tz-line {
+  fill: none;
+  stroke: #14b8a6;
+  stroke-width: 0.6;
+  stroke-opacity: 0.7;
+}
+.wm-zone-label,
+.wm-locator-label,
+.wm-region-label {
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--wm-ocean);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+}
+.wm-zone-label.cq {
+  fill: #d97706;
+}
+.wm-zone-label.itu {
+  fill: #8b5cf6;
+}
+.wm-zone-label.tz {
+  fill: #0d9488;
+  font-weight: 600;
+}
+.wm-locator-line {
+  fill: none;
+  stroke: var(--text-muted);
+}
+.wm-locator-line.c2 {
+  stroke-width: 0.9;
+  stroke-opacity: 0.55;
+}
+.wm-locator-line.c4 {
+  stroke-width: 0.5;
+  stroke-opacity: 0.4;
+}
+.wm-locator-line.c6 {
+  stroke-width: 0.4;
+  stroke-opacity: 0.3;
+}
+.wm-locator-label {
+  fill: var(--text-muted);
+  opacity: 0.7;
+}
+.wm-region {
+  stroke: none;
+}
+/* opaque fills, one group opacity — overlapping country overrides then
+   replace (not blend with) the line polygons beneath */
+.wm-region-fills {
+  opacity: 0.18;
+}
+.wm-region.r1 {
+  fill: #3b82f6;
+}
+.wm-region.r2 {
+  fill: #22c55e;
+}
+.wm-region.r3 {
+  fill: #f97316;
+}
+.wm-region-label {
+  fill: var(--text-muted);
+  opacity: 0.8;
+  font-size: 22px;
+}
+.wm-locator-label.sfx {
+  opacity: 0.9;
+}
+
+/* Detailed background: place names */
+.wm-places {
+  pointer-events: none;
+}
+.wm-place-dot {
+  opacity: 0.6;
+  fill: var(--text-muted);
+  stroke: var(--wm-land);
+  stroke-width: 0.8px;
+}
+.wm-place-label {
+  fill: var(--text);
+  opacity: 0.5;
+  dominant-baseline: central;
+  user-select: none;
+  font-family: var(--font-ui, inherit);
+  paint-order: stroke;
+  stroke: var(--wm-land);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+}
+.ml-full {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ml-full select {
+  flex: 1;
+  min-width: 0;
+}
+span.ml-full {
+  font-size: 11px;
+  color: var(--text-muted);
+}

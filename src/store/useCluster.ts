@@ -120,6 +120,18 @@ interface ClusterStore {
   mapGreylineWidth: number;
   /** Map: draw the K-index auroral-oval caps around the geomagnetic poles. */
   mapAurora: boolean;
+  /** Map background: plain silhouette, or detailed (place names). */
+  mapBackground: "silhouette" | "detailed";
+  /** Map: mapCqZones reference overlay. */
+  mapCqZones: boolean;
+  /** Map: mapItuZones reference overlay. */
+  mapItuZones: boolean;
+  /** Map: mapItuRegions reference overlay. */
+  mapItuRegions: boolean;
+  /** Map: mapGrid reference overlay. */
+  mapGrid: boolean;
+  /** Map: mapTimezones reference overlay. */
+  mapTimezones: boolean;
   /** Map: solar / geomagnetic HUD card (SFI / A / K / SSN from WWV/WCY). */
   mapCondHud: boolean;
   /** Map: QTH-centred "where is the activity" band rose. */
@@ -273,6 +285,12 @@ interface ClusterStore {
   setMapGreyline: (on: boolean) => void;
   setMapGreylineWidth: (deg: number) => void;
   setMapAurora: (on: boolean) => void;
+  setMapBackground: (b: "silhouette" | "detailed") => void;
+  setMapCqZones: (on: boolean) => void;
+  setMapItuZones: (on: boolean) => void;
+  setMapItuRegions: (on: boolean) => void;
+  setMapGrid: (on: boolean) => void;
+  setMapTimezones: (on: boolean) => void;
   setMapCondHud: (on: boolean) => void;
   setAnnHideNodeAds: (on: boolean) => void;
   setAnnCollapseRepeats: (on: boolean) => void;
@@ -379,6 +397,12 @@ export const useCluster = create<ClusterStore>((set) => ({
   mapGreyline: false,
   mapGreylineWidth: 9,
   mapAurora: false,
+  mapBackground: "silhouette",
+  mapCqZones: false,
+  mapItuZones: false,
+  mapItuRegions: false,
+  mapGrid: false,
+  mapTimezones: false,
   mapCondHud: true,
   mapBandRose: false,
   mapMuf: false,
@@ -549,6 +573,12 @@ export const useCluster = create<ClusterStore>((set) => ({
   setMapGreylineWidth: (mapGreylineWidth) =>
     set({ mapGreylineWidth: Math.min(12, Math.max(3, Math.round(mapGreylineWidth) || 9)) }),
   setMapAurora: (mapAurora) => set({ mapAurora }),
+  setMapBackground: (mapBackground) => set({ mapBackground }),
+  setMapCqZones: (mapCqZones) => set({ mapCqZones }),
+  setMapItuZones: (mapItuZones) => set({ mapItuZones }),
+  setMapItuRegions: (mapItuRegions) => set({ mapItuRegions }),
+  setMapGrid: (mapGrid) => set({ mapGrid }),
+  setMapTimezones: (mapTimezones) => set({ mapTimezones }),
   setMapCondHud: (mapCondHud) => set({ mapCondHud }),
   setAnnHideNodeAds: (annHideNodeAds) => set({ annHideNodeAds }),
   setAnnCollapseRepeats: (annCollapseRepeats) => set({ annCollapseRepeats }),

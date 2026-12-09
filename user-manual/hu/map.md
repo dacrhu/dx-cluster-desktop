@@ -23,6 +23,19 @@ választhatsz:
 - **Távolsági gyűrűk** és **nagykörös ívek** a QTH-dtól (kapcsolók).
 - **DXCC-prefix címkék** — halvány országprefixek, szükség szerint kiritkítva,
   hogy a térkép olvasható maradjon.
+- **Háttér** (Rétegek ablak): **Sziluett** (alapértelmezett, sima szárazföldi
+  körvonal) vagy **Részletes (települések)** — GeoNames-es város- és
+  településnevek a térképen, zoom szerint ritkítva (előbb a nagy városok; egészen
+  közelről az 1000 fős helyek is), hogy lásd, hol van valójában egy locator-négyzet.
+  Mindkét vetületben és offline is működik.
+- **Zónák és rács** (Rétegek ablak, alapból mind kikapcsolva, tetszőlegesen
+  kombinálhatók): **Rács** — a Maidenhead (QRA) locator-rács: kicsinyítve
+  mezők (`JN`), nagyítva négyzetek (`JN97`), egészen közel alnégyzetek (`JN97pm`, teljes
+  6 karakter), mindegyik felirattal, ahol van hely; **CQ zónák** (1–40, borostyán) és
+  **ITU zónák** (1–90, lila, szaggatott) a számukkal; **ITU régiók** — az 1. / 2.
+  / 3. régió halvány színes kitöltéssel (az ITU Radio Regulations határai,
+  a Csendes-óceánon egyszerűsítve); **Időzónák** — UTC-eltolású területek a
+  `UTC±h` felirattal. A feliratok ritkulnak, és nagyításkor jelennek meg.
 - **„Rólam szóló jelentések”** — lásd lentebb.
 
 ## Terjedési rétegek (Térkép gyorssáv)

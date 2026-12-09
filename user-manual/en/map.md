@@ -20,6 +20,19 @@ In **Settings** (the Layers popover) or the Map quickbar you can choose:
 - **Range rings** and **great-circle arcs** from your QTH (toggles).
 - **DXCC prefix labels** — faint country prefixes, thinned out as needed so the
   map stays legible.
+- **Background** (Layers popover): **Silhouette** (default, plain land outline)
+  or **Detailed (places)** — town and city names from GeoNames drawn on the map,
+  thinned out by zoom (big cities first; down to 1 000-inhabitant places when
+  zoomed right in), so you can tell where a locator square actually is. Works in
+  both projections and offline.
+- **Zones & grid** (Layers popover, all off by default, any combination):
+  **Grid** — the Maidenhead (QRA) locator grid: fields (`JN`) when zoomed out,
+  squares (`JN97`) as you zoom in, subsquares (`JN97pm`, full 6 characters) when zoomed
+  right in, each labelled while there is room; **CQ zones** (1–40, amber) and **ITU zones**
+  (1–90, violet, dashed) with their numbers; **ITU regions** — Region 1 / 2 / 3
+  as faint colour fills (boundaries per the ITU Radio Regulations, simplified in
+  the Pacific); **Time zones** — UTC-offset areas with their `UTC±h` labels.
+  Labels thin out and appear as you zoom in.
 - **"Reports of me"** — see below.
 
 ## Propagation layers (Map quickbar)
