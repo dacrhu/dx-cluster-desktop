@@ -822,7 +822,7 @@ export const WorldMap = memo(function WorldMap({
                 className="wm-country-label"
                 x={xy[0]}
                 y={xy[1]}
-                fontSize={9 / view.k}
+                fontSize={10 / view.k}
               >
                 {prefix}
               </text>

@@ -243,7 +243,7 @@ export const MapZones = memo(function MapZones({
         </g>
       )}
 
-      {tzFills && (
+      {tzOn && tzFills && (
         <g className="wm-tz">
           {tzFills.map(([k, dd]) => (
             <path key={k} className={`wm-tz-fill ${k}`} d={dd} />
