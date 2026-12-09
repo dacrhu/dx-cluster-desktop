@@ -67,7 +67,7 @@ Niger:                    35:  46:  AF:   17.63:    -9.43:    -1.0:  5U:
 Togo:                     35:  46:  AF:    8.40:    -1.28:     0.0:  5V:
     5V;
 Samoa:                    32:  62:  OC:  -13.93:   171.70:   -13.0:  5W:
-    5W;
+    5W,=VERSION;
 Uganda:                   37:  48:  AF:    1.92:   -32.60:    -3.0:  5X:
     5X;
 Kenya:                    37:  48:  AF:    0.32:   -38.15:    -3.0:  5Z:
@@ -325,7 +325,7 @@ China:                    24:  44:  AS:   36.00:  -102.00:    -8.0:  BY:
     BZ8N[43],BZ8O[43],BZ8P[43],BZ8Q[43],BZ8R[43],BZ8S[43],BZ8T[43],BZ8U[43],
     BZ8V[43],BZ8W[43],BZ8X[43],BZ9A(24)[43],BZ9B(24)[43],BZ9C(24)[43],
     BZ9D(24)[43],BZ9E(24)[43],BZ9F(24)[43],BZ9S(23)[42],BZ9T(23)[42],
-    BZ9U(23)[42],BZ9V(23)[42],BZ9W(23)[42],BZ9X(23)[42];
+    BZ9U(23)[42],BZ9V(23)[42],BZ9W(23)[42],BZ9X(23)[42],=BD1IIJ/0(23)[42];
 Nauru:                    31:  65:  OC:   -0.52:  -166.92:   -12.0:  C2:
     C2;
 Andorra:                  14:  27:  EU:   42.58:    -1.62:    -1.0:  C3:
@@ -352,10 +352,10 @@ Antarctica:               13:  74:  SA:  -90.00:     0.00:     0.0:  CE9:
     FT3Y(30)[70],FT4Y(30)[70],FT5Y(30)[70],FT6Y(30)[70],FT7Y(30)[70],
     FT8Y(30)[70],LU1Z[73],LU2Z[73],LU3Z[73],LU4Z[73],LU5Z[73],LU6Z[73],
     LU7Z[73],LU8Z[73],LU9Z[73],RI1AN(29)[69],VI0(39)[69],VK0(39)[69],
-    ZL5(30)[71],ZM5(30)[71],ZS7(38)[67],=8J1RL(39)[67],=DP0GVN(38)[67],
-    =DP1POL(38)[67],=KC4/KL5SE(30)[71],=KC4/W1WCN(30)[71],=KC4AAA(39),
-    =KC4AAC[73],=KC4USB(12),=KC4USV(30)[71],=RI1ANC(29)[70],=RI1ANI(39)[69],
-    =RI1ANY(38)[67],=VK0TBC(29)[70];
+    ZL5(30)[71],ZM5(30)[71],ZS7(38)[67],=3Y6BUA(38)[67],=8J1RL(39)[67],
+    =DP0GVN(38)[67],=DP1POL(38)[67],=KC4/KL5SE(30)[71],=KC4/W1WCN(30)[71],
+    =KC4AAA(39),=KC4AAC[73],=KC4USB(12),=KC4USV(30)[71],=RI1ANC(29)[70],
+    =RI1ANI(39)[69],=RI1ANY(38)[67],=VK0TBC(29)[70];
 Cuba:                     08:  11:  NA:   21.50:    80.00:     5.0:  CM:
     CL,CM,CO,T4;
 Morocco:                  33:  37:  AF:   32.00:     5.00:     0.0:  CN:
@@ -424,7 +424,7 @@ Belarus:                  16:  29:  EU:   54.00:   -28.00:    -2.0:  EU:
     EU,EV,EW;
 Kyrgyzstan:               17:  30:  AS:   41.70:   -74.13:    -6.0:  EX:
     EX,EX0P[31],EX0Q[31],EX2P[31],EX2Q[31],EX6P[31],EX6Q[31],EX7P[31],
-    EX7Q[31],EX8P[31],EX8Q[31],=VERSION;
+    EX7Q[31],EX8P[31],EX8Q[31];
 Tajikistan:               17:  30:  AS:   38.82:   -71.22:    -5.0:  EY:
     EY;
 Turkmenistan:             17:  30:  AS:   38.00:   -58.00:    -5.0:  EZ:
@@ -485,8 +485,8 @@ Jersey:                   14:  27:  EU:   49.22:     2.18:     0.0:  GJ:
 Scotland:                 14:  27:  EU:   56.82:     4.18:     0.0:  GM:
     2A,2M,GM,GS,MA,MM,MS,=G0HCQ,=G0JCE,=G1R,=G1T,=G4WZG,=G4X,=G5RDX,=G5RRR,
     =GB0GDS,=GB1DAA,=GB1RBL,=GB2ELH,=GB2JCM,=GB3ANG,=GB3LER,=GB3LER/B,
-    =GB4LER,=GM4AFF/P,=M3I,=M7HPC,=M8IYV,=M8LAO,=M8NEG,=M8SNT,=M8UAT,=M8XZA,
-    =M8YPH,=M9SNW,=M9SRU,=M9YDD;
+    =GB4LER,=GM4AFF/P,=M3I,=M7HPC,=M8IYV,=M8LAO,=M8SNT,=M8UAT,=M8XZA,=M8YPH,
+    =M9SNW,=M9SRU,=M9YDD;
 Shetland Islands:         14:  27:  EU:   60.50:     1.50:     0.0:  *GM/s:
     =2M0BDR,=2M0BDT,=2M0CPN,=2M0GFC,=2M0SEG,=2M0SPX,=2M0ZET,=GB1DAA,=GB2ELH,
     =GB3LER,=GB3LER/B,=GB4LER,=GM0AVR,=GM0EKM,=GM0GFL,=GM0ILB,=GM0JDB,
@@ -500,8 +500,7 @@ Guernsey:                 14:  27:  EU:   49.45:     2.58:     0.0:  GU:
     2U,GP,GU,MP,MU;
 Wales:                    14:  27:  EU:   52.28:     3.73:     0.0:  GW:
     2W,GC,GW,MC,MW,=G0X,=G5DXR,=G5MUT,=GB2IMD,=GB2TD,=GB4SDD,=GB5SJ,=M0KWG,
-    =M7KOD,=M8CYE,=M8ENA,=M8FBB,=M9LPZ,=M9MMB,=M9MWZ,=M9SAE,=M9SAW,=M9TGX,
-    =M9YCX;
+    =M7KOD,=M8CYE,=M8ENA,=M8FBB,=M9LPZ,=M9MWZ,=M9SAE,=M9SAW,=M9TGX,=M9YCX;
 Solomon Islands:          28:  51:  OC:   -9.00:  -160.00:   -11.0:  H4:
     H4;
 Temotu Province:          32:  51:  OC:  -10.72:  -165.80:   -11.0:  H40:
@@ -543,10 +542,10 @@ Italy:                    15:  28:  EU:   42.82:   -12.58:    -1.0:  I:
 African Italy:            33:  37:  AF:   35.67:   -12.67:    -1.0:  *IG9:
     IG9,IH9;
 Sardinia:                 15:  28:  EU:   40.15:    -9.27:    -1.0:  IS:
-    IM0,IS0,IW0U,IW0V,IW0W,IW0X,IW0Y,IW0Z,=II0BV,=II0D,=II0ICH,=II0ICV,
-    =II0IDP,=II0M,=IP0A,=IP0Y,=IQ0AAI,=IQ0AG,=IQ0AH,=IQ0AI,=IQ0AK,=IQ0AK/P,
-    =IQ0AL,=IQ0AM,=IQ0EH,=IQ0HO,=IQ0ID,=IQ0NU,=IQ0OG,=IQ0PM,=IQ0QP,=IQ0SS,
-    =IR0A,=IR0IDP,=IR0RIVA,=IY0GA;
+    IM0,IS0,IW0U,IW0V,IW0W,IW0X,IW0Y,IW0Z,=II0BV,=II0ICH,=II0ICV,=II0IDP,
+    =II0M,=IP0A,=IP0Y,=IQ0AAI,=IQ0AG,=IQ0AH,=IQ0AI,=IQ0AK,=IQ0AK/P,=IQ0AL,
+    =IQ0AM,=IQ0EH,=IQ0HO,=IQ0ID,=IQ0NU,=IQ0OG,=IQ0PM,=IQ0QP,=IQ0SS,=IR0A,
+    =IR0IDP,=IR0RIVA,=IY0GA;
 Sicily:                   15:  28:  EU:   37.50:   -14.00:    -1.0:  *IT9:
     IB9,ID9,IE9,IF9,II9,IJ9,IO9,IP9,IQ9,IR9,IT9,IU9,IW9,IY9,=IW0HBY/9;
 Djibouti:                 37:  48:  AF:   11.75:   -42.35:    -3.0:  J2:
@@ -565,7 +564,7 @@ Japan:                    25:  45:  AS:   36.40:  -138.38:    -9.0:  JA:
     7J,7K,7L,7M,7N,8J,8K,8L,8M,8N,JA,JE,JF,JG,JH,JI,JJ,JK,JL,JM,JN,JO,JP,JQ,
     JR,JS,=JD1BPS/1;
 Minami Torishima:         27:  90:  OC:   24.28:  -153.97:   -10.0:  JD/m:
-    =JD1YBJ,=JG8NQJ/JD1;
+    =JG8NQJ/JD1;
 Ogasawara:                27:  45:  AS:   27.05:  -142.20:    -9.0:  JD/o:
     JD1;
 Mongolia:                 23:  32:  AS:   46.77:  -102.17:    -7.0:  JT:
@@ -599,9 +598,9 @@ United States:            05:  08:  NA:   37.60:    91.87:     5.0:  K:
     =AD9BT(4)[7],=AE2NY(4)[8],=AE2V(4)[8],=AE2W(4)[8],=AE4ED(4)[8],
     =AE4GS(4)[8],=AE4GW(4)[8],=AE4JC(4)[8],=AE4JL(3)[6],=AE4JM(4)[8],
     =AE4M(4)[8],=AE4O(3)[6],=AE5MI(4)[8],=AE5X(5)[8],=AE7AP(4)[6],
-    =AE7EB(5)[8],=AE8EM(5)[8],=AE8J(5)[8],=AF4AI(4)[8],=AF4JF(4)[7],
-    =AF4LL(4)[8],=AF4OZ(4)[8],=AF4T(4)[8],=AF5J(3)[6],=AF5T(3)[6],
-    =AF6T(4)[7],=AF9W(3)[6],=AG1RL(3)[6],=AG1T(3)[6],=AG2T(4)[7],
+    =AE7EB(5)[8],=AE8EM(5)[8],=AE8J(5)[8],=AF0AV(4)[8],=AF4AI(4)[8],
+    =AF4JF(4)[7],=AF4LL(4)[8],=AF4OZ(4)[8],=AF4T(4)[8],=AF5J(3)[6],
+    =AF5T(3)[6],=AF6T(4)[7],=AF9W(3)[6],=AG1RL(3)[6],=AG1T(3)[6],=AG2T(4)[7],
     =AG2TH(3)[6],=AG3V(4)[7],=AG4DG(4)[8],=AG4V(4)[8],=AG4W(4)[8],
     =AG7AE(5)[8],=AG7O(4)[7],=AG8GT(5)[8],=AG9G(4)[7],=AH0U(3)[6],
     =AH2EJ(5)[8],=AH2O(5)[8],=AH2S(3)[6],=AH6FF(4)[8],=AH6FX(5)[8],
@@ -648,10 +647,10 @@ United States:            05:  08:  NA:   37.60:    91.87:     5.0:  K:
     =K4RO(4)[8],=K4SPO(4)[8],=K4SX(4)[7],=K4SYD(4)[8],=K4TCG(4)[8],
     =K4TD(4)[8],=K4TG(4)[8],=K4TNX(4)[8],=K4TO(4)[8],=K4TXJ(4)[8],
     =K4TXL(4)[8],=K4TZ(4)[8],=K4UU(4)[8],=K4UY(4)[8],=K4VBM(4)[7],
-    =K4VIG(4)[8],=K4VOZ(4)[8],=K4WI(4)[8],=K4WXP(4)[8],=K4XU(3)[6],
-    =K4YJ(4)[8],=K4YR(3)[6],=K4YUC(4)[8],=K4ZGB(4)[8],=K4ZHM(4)[8],
-    =K5AGC(3)[6],=K5AUP(5)[8],=K5CAO(3)[6],=K5EEE(5)[8],=K5EK(5)[8],
-    =K5EM(3)[6],=K5FP(5)[8],=K5FZ(4)[8],=K5GM(4)[8],=K5HDU(3)[6],
+    =K4VIG(4)[8],=K4VOZ(4)[8],=K4WG(4)[8],=K4WI(4)[8],=K4WXP(4)[8],
+    =K4XU(3)[6],=K4YJ(4)[8],=K4YR(3)[6],=K4YUC(4)[8],=K4ZGB(4)[8],
+    =K4ZHM(4)[8],=K5AGC(3)[6],=K5AUP(5)[8],=K5CAO(3)[6],=K5EEE(5)[8],
+    =K5EK(5)[8],=K5EM(3)[6],=K5FP(5)[8],=K5FZ(4)[8],=K5GM(4)[8],=K5HDU(3)[6],
     =K5HEM(5)[8],=K5HIP(5)[8],=K5JR(5)[8],=K5JSG(5)[8],=K5JSL(5)[8],
     =K5KG(5)[8],=K5KMB(3)[6],=K5LAD(4)[8],=K5MA(5)[8],=K5MDX(4)[8],
     =K5MH(4)[6],=K5MHR(5)[8],=K5ML(3)[6],=K5MO(5)[8],=K5OA(3)[6],=K5OF(5)[8],
@@ -674,7 +673,7 @@ United States:            05:  08:  NA:   37.60:    91.87:     5.0:  K:
     =K8ATG(5)[8],=K8BN(3)[6],=K8CN(5)[8],=K8DF(5)[8],=K8DLZ(4)[7],
     =K8EX(5)[8],=K8FB(3)[6],=K8FC(5)[8],=K8GP(5)[8],=K8IA(3)[6],=K8IY(5)[8],
     =K8JQ(5)[8],=K8LBQ(5)[8],=K8LF(5)[8],=K8LT(5)[8],=K8MCN(4)[7],
-    =K8MV(5)[8],=K8NS(5)[8],=K8NYG(5)[8],=K8OS(4)[7],=K8OZ(4)[7],
+    =K8MV(5)[8],=K8NS(5)[8],=K8NYG(5)[8],=K8OM(4)[7],=K8OS(4)[7],=K8OZ(4)[7],
     =K8RAR(5)[8],=K8RRT(5)[8],=K8SYH(5)[8],=K8TE(4)[7],=K8TR(3)[6],
     =K8YC(5)[8],=K8YFM(5)[8],=K8YYY(5)[8],=K8ZAS(4)[7],=K9AIH(4)[7],
     =K9AJC(4)[7],=K9AXT(5)[8],=K9CHP(5)[8],=K9DN(5)[8],=K9DR(4)[7],
@@ -1006,7 +1005,7 @@ Baker & Howland Islands:  31:  61:  OC:    0.00:   176.00:    12.0:  KH1:
     AH1,KH1,NH1,WH1;
 Guam:                     27:  64:  OC:   13.37:  -144.70:   -10.0:  KH2:
     AH2,KH2,NH2,WH2,=KB0MMR,=KG5MAF,=KG6DX,=KG6JDX,=KH6KK,=KH8K,=KK7FAU,
-    =KO6JHQ,=W4MIC,=WB5WB;
+    =KO6JHQ,=N1GU,=W4MIC,=WB5WB;
 Johnston Island:          31:  61:  OC:   16.72:   169.53:    10.0:  KH3:
     AH3,KH3,NH3,WH3;
 Midway Island:            31:  61:  OC:   28.20:   177.37:    11.0:  KH4:
@@ -1017,7 +1016,7 @@ Hawaii:                   31:  61:  OC:   21.12:   157.48:    10.0:  KH6:
     AH6,AH7,KH6,KH7,NH6,NH7,WH6,WH7,=AC1WV,=AG7XY,=K2GT,=K4XV,=K6KO,=K6MGD,
     =K9LX,=KA0RGT,=KB0VKF,=KB6EGA,=KD7WJM,=KE0JTC,=KE2BBI,=KE6FZD,=KE7SWC,
     =KF4DUN,=KH0WJ,=KH3AE,=KK7OMR,=KM6FSE,=KM7BNX,=KM7FTJ,=N2HNQ,=N4ZSU,
-    =N5MRJ,=N6AZU,=N6VHF,=N8USA,=ND1A,=WB4JTT,=WB7N,=WB7TSO,=WV6K;
+    =N5MRJ,=N6AZU,=N6VHF,=N8USA,=ND1A,=WB4JTT,=WB7N,=WB7TSO,=WK1K,=WV6K;
 Kure Island:              31:  61:  OC:   29.00:   178.00:    10.0:  KH7K:
     AH7K,KH7K,NH7K,WH7K;
 American Samoa:           32:  62:  OC:  -14.32:   170.78:    11.0:  KH8:
@@ -1032,8 +1031,8 @@ Alaska:                   01:  01:  NA:   61.40:   148.87:     8.0:  KL:
     =KE0HMK,=KE7IIJ,=KE7PA,=KE8WEQ,=KF7MMO,=KF7ROC,=KF8ENL,=KG4HZF,=KG6EMQ,
     =KG7DVC,=KH6WI,=KI5LTT,=KJ7IEZ,=KK6WJY,=KK7FVU,=KK7JVV,=KK7PAG,=KM4CVQ,
     =KM4ZBQ,=KM6EJL,=KN4ICW,=KN6PHX,=KO4BJA,=KQ4EWC,=KQ4TUP,=KR4CNM,=KR8KEN,
-    =KS4VIN,=N1IDR,=N1TX,=N4IJB,=N5UC,=N6QEK,=N7CGC,=N7DKL,=NA7CW,=W3ALF,
-    =W5MFH,=W7CB,=WA1EXZ,=WD4DUO;
+    =KS4VIN,=N1IDR,=N4IJB,=N5UC,=N6QEK,=N7CGC,=N7DKL,=NA7CW,=W3ALF,=W5MFH,
+    =W7CB,=WA1EXZ,=WD4DUO;
 Navassa Island:           08:  11:  NA:   18.40:    75.00:     5.0:  KP1:
     KP1,NP1,WP1;
 US Virgin Islands:        08:  11:  NA:   17.73:    64.80:     4.0:  KP2:
@@ -1143,22 +1142,22 @@ Argentina:                13:  14:  SA:  -32.50:    62.13:     3.0:  LU:
     LW4W[16],LW4X[16],LW4Y[16],LW5V[16],LW5W[16],LW5X[16],LW5Y[16],LW6V[16],
     LW6W[16],LW6X[16],LW6Y[16],LW7V[16],LW7W[16],LW7X[16],LW7Y[16],LW8V[16],
     LW8W[16],LW8X[16],LW8Y[16],LW9V[16],LW9W[16],LW9X[16],LW9Y[16],=LO7E/D,
-    =LU1ALF/D,=LU1AM/D,=LU1ANG/D,=LU1ANG/H,=LU1APS/H,=LU1DHL/D,=LU1DLF/D,
-    =LU1DNQ/D,=LU1DUA/D,=LU1EAF/D,=LU1EAF/F,=LU1EAF/K,=LU1EAF/Q,=LU1EAF/U,
-    =LU1EJK/K,=LU1EVW/D,=LU1HIP/H,=LU1HIP/Y[16],=LU1HLN/H,=LU1HT/H,=LU1MAW/D,
-    =LU1UG/U,=LU1VNH/V[16],=LU1VZ/V[16],=LU1WF/W[16],=LU1XAV/XA[16],
-    =LU2AOG/D,=LU2DGI/D,=LU2DT/D,=LU2EUX/D,=LU2FEL/F,=LU2HDT/H,=LU2WA/W[16],
-    =LU3DAR/D,=LU3DVN/X[16],=LU3DXG/D,=LU3EMN/W[16],=LU3EMN/XA[16],=LU3EP/D,
-    =LU3EU/E,=LU3HBC/U,=LU3HGB/H,=LU3HGB/V[16],=LU3HKA/H,=LU3YA/V[16],
-    =LU4ARU/D,=LU4DPL/H,=LU4DQ/D,=LU4FRN/V[16],=LU4HDE/H,=LU4HFB/H,=LU4HK/H,
-    =LU4HNE/H,=LU4JFM/L,=LU4SCM/S,=LU5DA/D,=LU5DJE/D,=LU5OIJ/O,=LU5SDL/S,
-    =LU5UMB/Q,=LU5UMB/U,=LU5VGP/V[16],=LU5VNL/V[16],=LU5YS/V[16],=LU6DDC/D,
-    =LU6HL/H,=LU6HPA/H,=LU6UVI/D,=LU7BMW/D,=LU7CC/E,=LU7DYL/K,=LU7DYL/S,
-    =LU7DZV/D,=LU7EYX/D,=LU7HBM/H,=LU7VRC/V[16],=LU7YG/Y[16],=LU7YKR/V[16],
-    =LU8DAL/D,=LU8DZE/D,=LU8EMD/D,=LU8HPA/H,=LU8JNS/H,=LU8JNS/W[16],
-    =LU8JNS/XA[16],=LU8SAM/S,=LU8VLW/V[16],=LU9CNS/D,=LU9CNS/H,=LU9IMM/L,
-    =LU9WT/W[16],=LW2HAR/H,=LW3DKC/D,=LW3DMV/D,=LW3EST/D,=LW4DAF/D,=LW4EIN/D,
-    =LW5ECI/D,=LW6DGI/D,=LW6DNF/D;
+    =LU1ALF/D,=LU1AM/D,=LU1ANG/D,=LU1APS/H,=LU1DHL/D,=LU1DLF/D,=LU1DNQ/D,
+    =LU1DUA/D,=LU1EAF/D,=LU1EAF/F,=LU1EAF/K,=LU1EAF/Q,=LU1EAF/U,=LU1EJK/K,
+    =LU1EVW/D,=LU1HIP/H,=LU1HIP/Y[16],=LU1HLN/H,=LU1HT/H,=LU1MAW/D,=LU1UG/U,
+    =LU1VNH/V[16],=LU1VZ/V[16],=LU1WF/W[16],=LU1XAV/XA[16],=LU2AOG/D,
+    =LU2DGI/D,=LU2DT/D,=LU2EUX/D,=LU2FEL/F,=LU2HDT/H,=LU2WA/W[16],=LU3DAR/D,
+    =LU3DVN/X[16],=LU3DXG/D,=LU3EMN/W[16],=LU3EMN/XA[16],=LU3EP/D,=LU3EU/E,
+    =LU3HBC/U,=LU3HGB/H,=LU3HGB/V[16],=LU3HKA/H,=LU3YA/V[16],=LU4ARU/D,
+    =LU4DPL/H,=LU4DQ/D,=LU4FRN/V[16],=LU4HDE/H,=LU4HFB/H,=LU4HK/H,=LU4HNE/H,
+    =LU4JFM/L,=LU4SCM/S,=LU5DA/D,=LU5DJE/D,=LU5OIJ/O,=LU5SDL/S,=LU5UMB/Q,
+    =LU5UMB/U,=LU5VGP/V[16],=LU5VNL/V[16],=LU5YS/V[16],=LU6DDC/D,=LU6HL/H,
+    =LU6HPA/H,=LU6UVI/D,=LU7BMW/D,=LU7CC/E,=LU7DYL/K,=LU7DYL/S,=LU7DZV/D,
+    =LU7EYX/D,=LU7HBM/H,=LU7VRC/V[16],=LU7YG/Y[16],=LU7YKR/V[16],=LU8DAL/D,
+    =LU8DZE/D,=LU8EMD/D,=LU8HPA/H,=LU8JNS/H,=LU8JNS/W[16],=LU8JNS/XA[16],
+    =LU8SAM/S,=LU8VLW/V[16],=LU9CNS/D,=LU9IMM/L,=LU9WT/W[16],=LW2HAR/H,
+    =LW3DKC/D,=LW3DMV/D,=LW3EST/D,=LW4DAF/D,=LW4EIN/D,=LW5ECI/D,=LW6DGI/D,
+    =LW6DNF/D;
 Luxembourg:               14:  27:  EU:   50.00:    -6.00:    -1.0:  LX:
     LX;
 Lithuania:                15:  29:  EU:   55.45:   -23.63:    -2.0:  LY:
@@ -1519,10 +1518,10 @@ Asiatic Russia:           17:  30:  AS:   55.88:   -84.08:    -7.0:  UA9:
     UI0T(18)[32],UI8H(18)[31],UI8I(18)[31],UI8O(18)[31],UI8P(18)[31],
     UI8S(16)[30],UI8T(16)[30],UI8U(18)[31],UI8V(18)[31],UI8W(16)[30],
     UI8Y(18)[31],UI8Z(18)[31],UI9I(18)[31],UI9M(17)[30],UI9P(18)[31],
-    UI9S(16),UI9T(16),UI9V(18)[31],UI9W(16),=R0KA/9(18)[31],=R330RTF(19)[34],
-    =R330TF(19)[34],=R3CI/0(19)[25],=R7HJ/0(19)[24],=R9CS/P(16),=R9LY/P(16),
-    =R9MA(17)[31],=RA0QK/8(17)[30],=RA8AL/9(18)[32],=RA9J[21],=RA9JM[21],
-    =RG0C/P(19)[34],=RK4PA/9[20],=RT9J[21],=RU9MV/0(19)[25],
+    UI9S(16),UI9T(16),UI9V(18)[31],UI9W(16),=RA0LQ/MM,=R0KA/9(18)[31],
+    =R330RTF(19)[34],=R330TF(19)[34],=R3CI/0(19)[25],=R7HJ/0(19)[24],
+    =R9CS/P(16),=R9LY/P(16),=R9MA(17)[31],=RA0QK/8(17)[30],=RA8AL/9(18)[32],
+    =RA9J[21],=RA9JM[21],=RK4PA/9[20],=RT9J[21],=RU9MV/0(19)[25],
     =RV3DSA/0(19)[34],=RV7B/9[20],=RW9AV[21],=RW9C[20],=RX9CC[20],
     =UA0KBG(19)[26],=UA9JNT[21],=UA9JTJ/4(16),=UA9MW(17)[31],
     =UD6AOP/0(19)[35];
@@ -1571,9 +1570,9 @@ Canada:                   05:  09:  NA:   44.35:    78.75:     5.0:  VE:
     CI0(2)[4],CI1(1)[2],CI2,CJ2[4],CK2[4],CY1,CY2(2),CZ0(2)[4],CZ1(1)[2],CZ2,
     VA2[4],VB2[4],VC2[4],VD1,VD2(2),VE2[4],VF1(1)[2],VF2,VG2[4],VO1,VO2(2),
     VX2[4],VY0(2)[4],VY1(1)[2],VY2,XJ1,XJ2(2),XK0(2)[4],XK1(1)[2],XK2,XL2[4],
-    XM2[4],XN1,XN2(2),XO0(2)[4],XO1(1)[2],XO2,=VER20261126,=VA2VVV(2)[4],
+    XM2[4],XN1,XN2(2),XO0(2)[4],XO1(1)[2],XO2,=VER20261130,=VA2VVV(2)[4],
     =VA2WMA(2)[4],=VE2CSI(2)[4],=VE2EKA(2)[4],=VE2FK[9],=VE2IDX(2)[4],
-    =VE2IM(2)[4],=VE2PID/3(4)[4],=VE2TKH(2)[4],=VE2ZL(2)[4],=VE3RIA/9(4)[4],
+    =VE2IM(2)[4],=VE2PID/3(4)[4],=VE2TKH(2)[4],=VE2ZL(2)[4],=VE3RIA/9,
     =VE6FXL/1,=VY0ERC(2)[75],=VY0PW(4)[3];
 Australia:                30:  59:  OC:  -23.70:  -132.33:   -10.0:  VK:
     AX,VI,VJ,VK,VL,AX4[55],VI4[55],VJ4[55],VK4[55],VL4[55],=VK2BYF/P,
@@ -1584,7 +1583,7 @@ Macquarie Island:         30:  60:  OC:  -54.60:  -158.88:   -10.0:  VK0M:
     =VK0MQ;
 Cocos (Keeling) Islands:  29:  54:  OC:  -12.15:   -96.82:    -6.5:  VK9C:
     AX9C,AX9Y,VI9C,VI9Y,VK9C,VK9FC,VK9KC,VK9Y,VK9ZY,VZ9Y,=VK9BSA,=VK9DEE,
-    =VK9DS,=VK9FISH;
+    =VK9FISH;
 Lord Howe Island:         30:  60:  OC:  -31.55:  -159.08:   -10.5:  VK9L:
     VK9FL;
 Mellish Reef:             30:  56:  OC:  -17.40:  -155.85:   -10.0:  VK9M:
@@ -1594,7 +1593,7 @@ Norfolk Island:           32:  60:  OC:  -29.03:  -167.93:   -11.5:  VK9N:
 Willis Island:            30:  55:  OC:  -16.22:  -150.02:   -10.0:  VK9W:
     AX9W,AX9Z,VI9W,VI9Z,VK9FW,VK9W,VK9Z,VZ9W;
 Christmas Island:         29:  54:  OC:  -10.48:  -105.63:    -7.0:  VK9X:
-    AX9X,VI9X,VK9FX,VK9KX,VK9X,VZ9X,=VK9AFP;
+    AX9X,VI9X,VK9FX,VK9KX,VK9X,VZ9X,=VK9AFP,=VK9DS;
 Anguilla:                 08:  11:  NA:   18.23:    63.00:     4.0:  VP2E:
     VP2E;
 Montserrat:               08:  11:  NA:   16.75:    62.18:     4.0:  VP2M:
