@@ -12,6 +12,11 @@ every entry should already read the way it will appear there.
 
 ## [Unreleased]
 
+## [1.13.1] - 2026-12-09
+
+- Map: switching the time-zone layer off now hides its bands and lines too (only the labels vanished before).
+- Map: DXCC prefix labels are one size larger.
+
 ## [1.13.0] - 2026-12-09
 
 - Map: five new switchable reference layers in the Layers popover — **Maidenhead
