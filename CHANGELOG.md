@@ -12,6 +12,8 @@ every entry should already read the way it will appear there.
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-09
+
 - Map: five new switchable reference layers in the Layers popover — **Maidenhead
   grid** (fields → squares → full 6-character subsquares like `JN97pm` as you zoom), **CQ zones**, **ITU zones**,
   **ITU regions** and **time zones**. Maximum map zoom raised for the grid.
