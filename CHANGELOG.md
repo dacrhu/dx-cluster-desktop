@@ -12,6 +12,10 @@ every entry should already read the way it will appear there.
 
 ## [Unreleased]
 
+## [1.14.1] - 2026-12-27
+
+- Alerts: "confirmed by at least N" now needs the reports on the same frequency for off-dial FT8/FT4 too — a spot on the usual frequency (e.g. 3573) no longer confirms one on 3570.
+
 ## [1.14.0] - 2026-12-27
 
 - Map: it can no longer be zoomed out into a small picture or dragged around inside its window; the flat map always fills the window from top to bottom.
