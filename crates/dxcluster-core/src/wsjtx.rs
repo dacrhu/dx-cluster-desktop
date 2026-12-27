@@ -162,7 +162,7 @@ pub fn parse_message(buf: &[u8]) -> Option<WsjtxMessage> {
             }
             Some(WsjtxMessage::Logged(LastQso {
                 call,
-                freq_khz: (tx_hz > 0).then(|| tx_hz as f64 / 1000.0),
+                freq_khz: (tx_hz > 0).then_some(tx_hz as f64 / 1000.0),
                 mode: Some(mode.trim().to_ascii_uppercase()).filter(|m| !m.is_empty()),
                 band: None,
                 submode: None,
