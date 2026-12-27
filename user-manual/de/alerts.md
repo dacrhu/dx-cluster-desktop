@@ -59,8 +59,7 @@ Präfix-Feld oder die erweiterte Abfrage.
 
 **Nur FT8/FT4 abseits der üblichen Frequenzen** erfasst Stationen, die an
 ungewöhnlicher Stelle arbeiten — z. B. FT8 auf 7043 statt 7074 oder eine
-DXpedition auf 14090. Alles außerhalb jedes üblichen Fensters
-_Dial … Dial + 3 kHz_ zählt. Die Betriebsart stammt aus dem Spot-Kommentar
+DXpedition auf 14090. Alles, was mehr als 4 kHz von jeder üblichen Dial-Frequenz entfernt ist, zählt (der Spielraum deckt Skimmer ab, die ein paar kHz zu tief melden). Die Betriebsart stammt aus dem Spot-Kommentar
 (`FT8`, `FT4`, `F/H`, `MSHV`); Spots ohne eines davon werden nicht erkannt.
 
 Die Regeln verwenden das Ein-offen-**Akkordeon**; eine Regel hinzuzufügen öffnet
@@ -70,6 +69,8 @@ Die Auswahl **Bestätigt von mindestens** in einer Regel lässt sie erst auslös
 wenn so viele _verschiedene_ Spotter die Station gemeldet haben (gleiches
 Rufzeichen, ±0,5 kHz) — also beim N-ten Report. Allein ist das keine Bedingung;
 die Zeilenfärbung folgt demselben Prinzip.
+
+Es zählen nur Meldungen, die höchstens das maximale Alter aus der oberen Leiste auseinanderliegen (ist es aus, 15 Minuten).
 
 ## Tipps
 

@@ -58,8 +58,7 @@ bármire, amit nem egy zárt lista fed le.
 
 A **Csak a szokásos frekvenciáktól eltérő FT8/FT4** jelölőnégyzet a szokatlan
 helyen dolgozó állomásokat fogja meg — pl. FT8 a 7074 helyett 7043-on, vagy egy
-DXpedíció 14090-en. Minden ide számít, ami kívül esik a szokásos
-_dial … dial + 3 kHz_ ablakokon. A módot a spot kommentjéből olvassa ki (`FT8`,
+DXpedíció 14090-en. Minden ide számít, ami minden szokásos dial frekvenciától 4 kHz-nél messzebb van (a ráhagyás a néhány kHz-cel lejjebb jelentő skimmerek miatt kell). A módot a spot kommentjéből olvassa ki (`FT8`,
 `FT4`, `F/H`, `MSHV`), ezért az ezek nélküli spotot nem veszi észre.
 
 A szabályok az egy-nyitva **akkordeont** használják; egy szabály hozzáadása csak
@@ -69,6 +68,8 @@ A szabály **Megerősítve legalább** választója azt éri el, hogy csak akkor
 ha ennyi _különböző_ spotter jelentette az állomást (azonos hívójel, ±0,5 kHz) —
 vagyis az N-edik jelentésnél. Önmagában nem feltétel, a sorok színezése is így
 működik.
+
+Csak az egymáshoz a felső sáv max. kor értékén belüli jelentések számítanak (ha az ki van kapcsolva, 15 percen belüliek).
 
 ## Tippek
 

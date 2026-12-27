@@ -31,19 +31,33 @@ export function filterConfirmed(spots: EnrichedSpot[], min: number): EnrichedSpo
   return spots.filter((s) => (counts.get(spotKey(s.dx_call, s.freq_khz)) ?? 0) >= min);
 }
 
-/** Distinct spotters (incl. `spotter` itself — the spot being checked may not be
- *  in `spots` yet) that reported `call` within ~0.5 kHz of `freqKhz`. */
-export function spotterCountFor(
+/** For alert rules, a report confirms another only if they are this close in
+ *  time: the top-bar max age, or 15 min when that is off. Without a limit the
+ *  history reloaded at startup would "confirm" today's spot. */
+export function confirmWindowSec(maxAgeMin: number): number {
+  return (maxAgeMin > 0 ? maxAgeMin : 15) * 60;
+}
+
+/** Lookup of the distinct spotters that reported a spot's station bucket within
+ *  `windowSec` of it — its own spotter included, so the spot need not be in
+ *  `spots` yet. */
+export function spotterCounter(
   spots: EnrichedSpot[],
-  call: string,
-  freqKhz: number,
-  spotter: string,
-): number {
-  const key = spotKey(call, freqKhz);
-  const set = new Set<string>([spotter.toUpperCase()]);
+  windowSec: number,
+): (spot: EnrichedSpot) => number {
+  const byKey = new Map<string, EnrichedSpot[]>();
   for (const s of spots) {
-    if (spotKey(s.dx_call, s.freq_khz) === key)
-      set.add((s.spotter_base || s.spotter).toUpperCase());
+    const k = spotKey(s.dx_call, s.freq_khz);
+    const list = byKey.get(k);
+    if (list) list.push(s);
+    else byKey.set(k, [s]);
   }
-  return set.size;
+  const by = (s: EnrichedSpot) => (s.spotter_base || s.spotter).toUpperCase();
+  return (spot) => {
+    const set = new Set<string>([by(spot)]);
+    for (const s of byKey.get(spotKey(spot.dx_call, spot.freq_khz)) ?? []) {
+      if (Math.abs(s.received_at - spot.received_at) <= windowSec) set.add(by(s));
+    }
+    return set.size;
+  };
 }

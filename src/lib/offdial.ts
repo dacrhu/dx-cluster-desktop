@@ -9,10 +9,10 @@ const DIALS = {
   FT4: [...OPTIONAL_MARKERS.ft4, 5357, 144170],
 };
 
-/** A spot counts as "on the dial" from just below it (rounding) to the top of
- *  the ~3 kHz audio passband — some spotters report the dial, some the RF. */
-const BELOW_KHZ = 0.5;
-const ABOVE_KHZ = 3;
+/** A spot counts as "on the dial" within this of it. Above: the audio passband
+ *  (some report the dial, some the RF). Below: some skimmers report their own
+ *  receiver frequency, 3–4 kHz under the dial (3570 for 3573). */
+const WINDOW_KHZ = 4;
 
 /** FT8 / FT4 by the comment; `F/H` and `MSHV` (DXpedition shorthand) mean FT8. */
 function ftKind(s: EnrichedSpot): keyof typeof DIALS | null {
@@ -26,5 +26,5 @@ function ftKind(s: EnrichedSpot): keyof typeof DIALS | null {
 export function isOffDial(s: EnrichedSpot): boolean {
   const kind = ftKind(s);
   if (!kind || s.freq_khz > 450_000) return false;
-  return !DIALS[kind].some((d) => s.freq_khz >= d - BELOW_KHZ && s.freq_khz <= d + ABOVE_KHZ);
+  return !DIALS[kind].some((d) => Math.abs(s.freq_khz - d) <= WINDOW_KHZ);
 }

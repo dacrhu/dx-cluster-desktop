@@ -305,10 +305,16 @@ swallows further `beep()` calls while a chime is still playing, so N
 simultaneous alert hits sound once.
 
 **Off-dial FT8/FT4:** `src/lib/offdial.ts::isOffDial` — FT8/FT4 (from the
-comment; `F/H`/`MSHV` = FT8) outside every usual _dial −0.5 … +3 kHz_ window.
+comment; `F/H`/`MSHV` = FT8) more than 4 kHz from every usual dial (YO2CK / YO2KAR skimmers report
+3570 for 3573, so a narrower window false-alarms).
 Used by `AlertRule.offDial` and the `offdial` query flag. "Confirmed by N" keeps
 the usual ±0.5 kHz bucket for these too — a wider window let a report on the
 standard dial "confirm" an off-dial one.
+
+**Alert confirmation window:** an alert rule's "confirmed by N" (firing and row
+tint, `spotterCounter` in `lib/confirm.ts`) only counts reports within
+`confirmWindowSec` (max age, else 15 min) — `store.spots` holds the DB history
+reloaded at startup.
 
 **Global spot age cap:** `store.spotMaxAgeMin` (`settings.spotMaxAgeMin`, 0 = off),
 a number field in the top bar. `useVisibleSpots()` drops older spots (Spots +

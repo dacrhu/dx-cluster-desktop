@@ -8,10 +8,16 @@ const sp = (freq_khz: number, comment: string, mode: Mode = "DIGI") =>
 
 describe("isOffDial", () => {
   it("accepts the usual dial and its audio passband", () => {
-    for (const f of [7073.6, 7074, 7075.9, 7077, 50323, 144174]) {
+    for (const f of [7073.6, 7074, 7075.9, 7078, 50323, 144174]) {
       expect(isOffDial(sp(f, "FT8 -10dB"))).toBe(false);
     }
     expect(isOffDial(sp(7047.5, "FT4 -9dB"))).toBe(false);
+  });
+
+  it("accepts skimmers reporting a few kHz below the dial", () => {
+    expect(isOffDial(sp(3570, "FT8 -17dB"))).toBe(false);
+    expect(isOffDial(sp(21070, "FT8"))).toBe(false);
+    expect(isOffDial(sp(3567, "FT8"))).toBe(true);
   });
 
   it("flags FT8 / FT4 elsewhere", () => {

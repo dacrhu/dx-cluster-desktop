@@ -53,8 +53,7 @@ needed-list); use the prefix field or the advanced query for anything
 open-ended.
 
 **Only FT8/FT4 off the usual frequencies** catches stations working somewhere
-unusual — e.g. FT8 on 7043 instead of 7074, or a DXpedition on 14090. Anything
-outside every usual _dial … dial + 3 kHz_ window counts. The mode comes from the
+unusual — e.g. FT8 on 7043 instead of 7074, or a DXpedition on 14090. Anything more than 4 kHz from every usual dial frequency counts (the margin covers skimmers that report a few kHz low). The mode comes from the
 spot comment (`FT8`, `FT4`, `F/H`, `MSHV`), so a spot without any of these is not
 caught.
 
@@ -63,6 +62,8 @@ Rules use the one-open **accordion**; adding a rule opens just the new one.
 The **Confirmed by at least** selector in a rule makes it fire only once that many
 _different_ spotters reported the station (same call, ±0.5 kHz) — i.e. on the
 N-th report. It is not a condition on its own, and rows tint the same way.
+
+Only reports within the top bar's max age of each other count (15 min if that is off).
 
 ## Tips
 

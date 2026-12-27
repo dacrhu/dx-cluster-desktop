@@ -519,7 +519,7 @@
   "alerts.secBandMode": "Band und Betriebsart",
   "alerts.secMore": "Weitere Bedingungen",
   "alerts.offDial": "Nur FT8/FT4 abseits der üblichen Frequenzen",
-  "alerts.offDialHint": "Trifft auf FT8- oder FT4-Spots zu, die außerhalb jedes üblichen Fensters Dial … Dial + 3 kHz liegen (z. B. 7043 oder 14090 statt 7074 / 14074). Die Betriebsart wird aus dem Spot-Kommentar gelesen (FT8, FT4, F/H, MSHV).",
+  "alerts.offDialHint": "Trifft auf FT8- oder FT4-Spots zu, die mehr als 4 kHz von jeder üblichen Dial-Frequenz entfernt liegen (z. B. 7043 oder 14090 statt 7074 / 14074). Die Betriebsart wird aus dem Spot-Kommentar gelesen (FT8, FT4, F/H, MSHV).",
   "alerts.bands": "Bänder",
   "alerts.modes": "Modes",
   "alerts.continent": "Kontinent",
@@ -654,6 +654,6 @@
   "confirm.hint": "Zeigt nur Spots, die von mindestens so vielen verschiedenen Spottern gemeldet wurden (gleiches Rufzeichen, innerhalb 0,5 kHz) — ein von mehreren Stationen gehörter Spot gilt als bestätigt. Gemeinsame Einstellung für Spots, Bandmap, Karte und Filter-Tab.",
   "confirm.globalHint": "Global: nur Spots anzeigen, die von mindestens N verschiedenen Spottern bestätigt wurden (gleiches Rufzeichen, ±0,5 kHz). Auch in der Schnellleiste von Spots / Bandmap / Karte einstellbar.",
   "alerts.minSpotters": "Bestätigt von mindestens",
-  "alerts.minSpottersHint": "Löst erst aus, wenn so viele verschiedene Spotter die Station gemeldet haben (gleiches Rufzeichen, ±0,5 kHz) — also beim N-ten. Allein keine Bedingung.",
+  "alerts.minSpottersHint": "Löst erst aus, wenn so viele verschiedene Spotter die Station gemeldet haben (gleiches Rufzeichen, ±0,5 kHz) — also beim N-ten. Allein keine Bedingung. Es zählen nur Meldungen, die höchstens das maximale Alter aus der oberen Leiste auseinanderliegen (ist es aus, 15 Minuten).",
   "alerts.desc.minSpotters": "von ≥ {n} Spottern gemeldet"
 }

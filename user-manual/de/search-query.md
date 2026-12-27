@@ -54,7 +54,7 @@ Diese bloßen Schlüsselwörter sind **Flags**, keine Textsuchen:
 | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `skimmer`                            | nur Skimmer-/RBN-artige Spots                                                                                                                       |
 | `grey` (oder `greyline`, `grayline`) | die DX-Station ist **gerade jetzt** in ihrer Sonnenauf-/-untergangs-Graulinien-Zone (fest ±9° — folgt nicht dem Graulinien-Breite-Regler der Karte) |
-| `offdial`                            | FT8 / FT4 abseits der üblichen Dial-Frequenzen (außerhalb jedes Fensters _Dial … Dial + 3 kHz_), laut Kommentar                                     |
+| `offdial`                            | FT8 / FT4 abseits der üblichen Dial-Frequenzen (mehr als 4 kHz von jeder üblichen Dial-Frequenz), laut Kommentar                                    |
 
 ---
 

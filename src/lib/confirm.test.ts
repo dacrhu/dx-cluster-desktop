@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filterConfirmed, spotterCountFor } from "./confirm";
+import { confirmWindowSec, filterConfirmed, spotterCounter } from "./confirm";
 import type { EnrichedSpot } from "./types";
 
 const sp = (dx: string, by: string, khz = 14025): EnrichedSpot =>
@@ -21,13 +21,26 @@ describe("filterConfirmed", () => {
   });
 });
 
-describe("spotterCountFor", () => {
-  it("does not count a report a few kHz away", () => {
-    expect(spotterCountFor([sp("RV3AUM", "A", 3573)], "RV3AUM", 3570, "B")).toBe(1);
+describe("spotterCounter", () => {
+  const at = (by: string, t: number, khz = 3570) => ({ ...sp("UA3UBV", by, khz), received_at: t });
+  const count = (seen: EnrichedSpot[], spot: EnrichedSpot) => spotterCounter(seen, 600)(spot);
+
+  it("includes the spot's own spotter, once", () => {
+    expect(count([at("A", 1000)], at("B", 1000))).toBe(2);
+    expect(count([at("A", 1000)], at("A", 1000))).toBe(1);
   });
 
-  it("includes the incoming spotter", () => {
-    expect(spotterCountFor([sp("HA5XX", "A")], "HA5XX", 14025, "B")).toBe(2);
-    expect(spotterCountFor([sp("HA5XX", "A")], "HA5XX", 14025, "A")).toBe(1);
+  it("does not count a report a few kHz away", () => {
+    expect(count([at("A", 1000, 3573)], at("B", 1000))).toBe(1);
+  });
+
+  it("does not count a report outside the time window", () => {
+    expect(count([at("A", 0)], at("B", 17 * 60))).toBe(1);
+    expect(count([at("A", 500)], at("B", 17 * 60))).toBe(2);
+  });
+
+  it("falls back to 15 minutes without an age cap", () => {
+    expect(confirmWindowSec(0)).toBe(900);
+    expect(confirmWindowSec(10)).toBe(600);
   });
 });
