@@ -13,7 +13,7 @@ import {
   patchSettings,
 } from "@/lib/persist";
 import { alertMatches } from "@/lib/alerts";
-import { alertSpotterCount } from "@/lib/confirm";
+import { spotterCountFor } from "@/lib/confirm";
 import { modeLabel } from "@/lib/mode";
 import { beep, notify, primeAudio, primeNotifications } from "@/lib/notify";
 import { resolvePskrCalls } from "@/lib/pskr";
@@ -76,7 +76,12 @@ function checkAlerts(spot: EnrichedSpot) {
     // Needs N distinct spotters: the incoming spot isn't in the store yet, so
     // it is counted on top of those already there. Fires at the N-th spotter.
     const need = rule.minSpotters ?? 1;
-    if (need > 1 && alertSpotterCount(st.spots, spot) < need) continue;
+    if (
+      need > 1 &&
+      spotterCountFor(st.spots, spot.dx_call, spot.freq_khz, spot.spotter_base || spot.spotter) <
+        need
+    )
+      continue;
     const key = `${rule.id}:${spot.dx_call}`;
     const now = Date.now();
     if ((lastAlert.get(key) ?? 0) + ALERT_COOLDOWN_MS > now) continue;

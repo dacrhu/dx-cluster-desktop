@@ -22,10 +22,8 @@ describe("filterConfirmed", () => {
 });
 
 describe("spotterCountFor", () => {
-  it("widens to a window when asked", () => {
-    const spots = [sp("HA5XX", "A", 14090)];
-    expect(spotterCountFor(spots, "HA5XX", 14092, "B")).toBe(1);
-    expect(spotterCountFor(spots, "HA5XX", 14092, "B", 3)).toBe(2);
+  it("does not count a report a few kHz away", () => {
+    expect(spotterCountFor([sp("RV3AUM", "A", 3573)], "RV3AUM", 3570, "B")).toBe(1);
   });
 
   it("includes the incoming spotter", () => {

@@ -7,6 +7,7 @@ import { useCluster } from "@/store/useCluster";
 import { useShallow } from "zustand/react/shallow";
 import { matchingAlert } from "@/lib/alerts";
 import { useAlertSpotterCounts } from "@/lib/alertCounts";
+import { spotKey } from "@/lib/confirm";
 import { modeClass, modeLabel } from "@/lib/mode";
 import { SpotPopover } from "@/components/SpotPopover";
 import type { EnrichedSpot, SpotAction } from "@/lib/types";
@@ -181,7 +182,12 @@ export function SpotTable({ spots, actions }: { spots: EnrichedSpot[]; actions: 
           {rows.getVirtualItems().map((vi) => {
             const s = shown[vi.index];
             const hit = activeRules.length
-              ? matchingAlert(s, activeRules, alertMaxKm, spotterCounts?.(s))
+              ? matchingAlert(
+                  s,
+                  activeRules,
+                  alertMaxKm,
+                  spotterCounts?.get(spotKey(s.dx_call, s.freq_khz)),
+                )
               : null;
             return (
               <div

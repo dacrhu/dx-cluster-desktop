@@ -14,10 +14,6 @@ const DIALS = {
 const BELOW_KHZ = 0.5;
 const ABOVE_KHZ = 3;
 
-/** Width to group off-dial reports of one station: they scatter across the whole
- *  audio passband. */
-export const OFF_DIAL_WINDOW_KHZ = 3;
-
 /** FT8 / FT4 by the comment; `F/H` and `MSHV` (DXpedition shorthand) mean FT8. */
 function ftKind(s: EnrichedSpot): keyof typeof DIALS | null {
   const label = modeLabel(s.mode, s.comment);

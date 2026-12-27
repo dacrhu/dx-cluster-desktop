@@ -306,9 +306,9 @@ simultaneous alert hits sound once.
 
 **Off-dial FT8/FT4:** `src/lib/offdial.ts::isOffDial` — FT8/FT4 (from the
 comment; `F/H`/`MSHV` = FT8) outside every usual _dial −0.5 … +3 kHz_ window.
-Used by `AlertRule.offDial` and the `offdial` query flag; alert "confirmed by N"
-counts such spots within ±3 kHz (`alertSpotterCount` in `lib/confirm.ts`). The
-global quick-bar min-spotters filter keeps the ±0.5 kHz bucket.
+Used by `AlertRule.offDial` and the `offdial` query flag. "Confirmed by N" keeps
+the usual ±0.5 kHz bucket for these too — a wider window let a report on the
+standard dial "confirm" an off-dial one.
 
 **Global spot age cap:** `store.spotMaxAgeMin` (`settings.spotMaxAgeMin`, 0 = off),
 a number field in the top bar. `useVisibleSpots()` drops older spots (Spots +

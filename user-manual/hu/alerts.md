@@ -60,8 +60,7 @@ A **Csak a szokásos frekvenciáktól eltérő FT8/FT4** jelölőnégyzet a szok
 helyen dolgozó állomásokat fogja meg — pl. FT8 a 7074 helyett 7043-on, vagy egy
 DXpedíció 14090-en. Minden ide számít, ami kívül esik a szokásos
 _dial … dial + 3 kHz_ ablakokon. A módot a spot kommentjéből olvassa ki (`FT8`,
-`FT4`, `F/H`, `MSHV`), ezért az ezek nélküli spotot nem veszi észre. Az ilyen
-spotoknál a „Megerősítve legalább” a ±3 kHz-en belüli jelentéseket számolja.
+`FT4`, `F/H`, `MSHV`), ezért az ezek nélküli spotot nem veszi észre.
 
 A szabályok az egy-nyitva **akkordeont** használják; egy szabály hozzáadása csak
 az újat nyitja meg.
