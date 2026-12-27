@@ -12,6 +12,11 @@ every entry should already read the way it will appear there.
 
 ## [Unreleased]
 
+## [1.14.2] - 2026-12-27
+
+- Alerts / `offdial`: FT8/FT4 within 4 kHz of a usual frequency is no longer flagged — some skimmers report a few kHz low (e.g. 3570 for 3573).
+- Alerts: "confirmed by at least N" only counts reports close in time (within the top bar's max age, 15 minutes if that is off) — an old spot from the reloaded history no longer confirms a new one.
+
 ## [1.14.1] - 2026-12-27
 
 - Alerts: "confirmed by at least N" now needs the reports on the same frequency for off-dial FT8/FT4 too — a spot on the usual frequency (e.g. 3573) no longer confirms one on 3570.
