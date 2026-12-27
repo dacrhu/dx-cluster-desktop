@@ -12,6 +12,13 @@ every entry should already read the way it will appear there.
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-12-27
+
+- Map: it can no longer be zoomed out into a small picture or dragged around inside its window; the flat map always fills the window from top to bottom.
+- Alerts: the rule editor is grouped into sections, with the long explanations behind ⓘ tooltips.
+- Alerts: a rule can now watch for FT8/FT4 away from the usual frequencies (e.g. 7043 instead of 7074, or a DXpedition on 14090).
+- Search: the new `offdial` keyword filters for the same spots in Spots, Bandmap and Map.
+
 ## [1.13.2] - 2026-12-27
 
 - Spots: with "follow radio" on, the ↑ button now really releases the list — new spots no longer drag it back to the radio's frequency; it only follows when the radio moves.
