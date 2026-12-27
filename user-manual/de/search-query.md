@@ -48,12 +48,13 @@ Liste in Abschnitt 3 unten.
 
 ### Flags
 
-Drei bare Schlüsselwörter sind **Flags**, keine Textsuchen:
+Diese bloßen Schlüsselwörter sind **Flags**, keine Textsuchen:
 
 | Flag                                 | Passt auf                                                                                                                                           |
 | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `skimmer`                            | nur Skimmer-/RBN-artige Spots                                                                                                                       |
 | `grey` (oder `greyline`, `grayline`) | die DX-Station ist **gerade jetzt** in ihrer Sonnenauf-/-untergangs-Graulinien-Zone (fest ±9° — folgt nicht dem Graulinien-Breite-Regler der Karte) |
+| `offdial`                            | FT8 / FT4 abseits der üblichen Dial-Frequenzen (außerhalb jedes Fensters _Dial … Dial + 3 kHz_), laut Kommentar                                     |
 
 ---
 

@@ -1,7 +1,8 @@
 # A világtérkép
 
 A **Térkép** fül a spotokat egy beágyazott világtérképen ábrázolja. Görgetéssel
-nagyíthatsz, húzással pásztázhatsz.
+nagyíthatsz, húzással pásztázhatsz. A sík térkép fentről lefelé mindig kitölti
+az ablakot, és egyik vetületet sem lehet elhúzni az ablak szélétől.
 
 ## Vetület
 

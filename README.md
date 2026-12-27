@@ -61,7 +61,8 @@ Runs on **Windows, macOS and Linux**. Free and open source (MIT).
 - **Alerts that find the DX for you.** Watch lists → desktop notification + sound,
   a logged hit list, live-row tinting. Match by prefix, or by an exact
   callsign list (for hunting specific stations, e.g. an awards chase) that
-  won't misfire on a longer callsign sharing the same letters. One global
+  won't misfire on a longer callsign sharing the same letters. Or be told when
+  FT8/FT4 shows up away from the usual frequencies (a DXpedition on 14090). One global
   "within N km of my QTH" cap for all rules. De-duped so a
   pileup of skimmer spots notifies once. The panel leads with the hit list;
   the (possibly long) rule list and notification settings sit behind a

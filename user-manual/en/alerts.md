@@ -52,6 +52,12 @@ The **exact callsigns** field is a comma-separated list matched exactly
 needed-list); use the prefix field or the advanced query for anything
 open-ended.
 
+**Only FT8/FT4 off the usual frequencies** catches stations working somewhere
+unusual — e.g. FT8 on 7043 instead of 7074, or a DXpedition on 14090. Anything
+outside every usual _dial … dial + 3 kHz_ window counts. The mode comes from the
+spot comment (`FT8`, `FT4`, `F/H`, `MSHV`), so a spot without any of these is not
+caught. For such spots "Confirmed by at least" counts reports within ±3 kHz.
+
 Rules use the one-open **accordion**; adding a rule opens just the new one.
 
 The **Confirmed by at least** selector in a rule makes it fire only once that many

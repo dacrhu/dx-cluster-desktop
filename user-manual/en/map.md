@@ -1,6 +1,8 @@
 # The world map
 
-The **Map** tab plots spots on an inline world map. Wheel to zoom, drag to pan.
+The **Map** tab plots spots on an inline world map. Wheel to zoom, drag to pan. The
+flat map always fills the window from top to bottom, and neither projection can be
+dragged away from the window edges.
 
 ## Projection
 

@@ -304,6 +304,12 @@ Alert-sound bursts are de-duped in `beep()` (`src/lib/notify.ts`): a
 swallows further `beep()` calls while a chime is still playing, so N
 simultaneous alert hits sound once.
 
+**Off-dial FT8/FT4:** `src/lib/offdial.ts::isOffDial` — FT8/FT4 (from the
+comment; `F/H`/`MSHV` = FT8) outside every usual _dial −0.5 … +3 kHz_ window.
+Used by `AlertRule.offDial` and the `offdial` query flag; alert "confirmed by N"
+counts such spots within ±3 kHz (`alertSpotterCount` in `lib/confirm.ts`). The
+global quick-bar min-spotters filter keeps the ±0.5 kHz bucket.
+
 **Global spot age cap:** `store.spotMaxAgeMin` (`settings.spotMaxAgeMin`, 0 = off),
 a number field in the top bar. `useVisibleSpots()` drops older spots (Spots +
 Bandmap) and `store.pruneAlertHits()` drops older alert hits. A 30s timer in

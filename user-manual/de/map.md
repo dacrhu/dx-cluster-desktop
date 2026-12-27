@@ -1,7 +1,9 @@
 # Die Weltkarte
 
 Der Tab **Karte** trägt Spots auf einer eingebetteten Weltkarte auf. Mit dem Rad
-zoomen, mit der Maus ziehen zum Verschieben.
+zoomen, mit der Maus ziehen zum Verschieben. Die flache Karte füllt das Fenster
+immer von oben bis unten, und keine der Projektionen lässt sich vom Fensterrand
+wegziehen.
 
 ## Projektion
 

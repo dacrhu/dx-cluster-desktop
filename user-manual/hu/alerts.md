@@ -56,6 +56,13 @@ vált ki a `PA5MB`-re is. Ezt egy konkrét állomáslista (oklevél, szükséges
 DXCC-lista) hajtására használd; a prefix mezőt vagy a haladó lekérdezést
 bármire, amit nem egy zárt lista fed le.
 
+A **Csak a szokásos frekvenciáktól eltérő FT8/FT4** jelölőnégyzet a szokatlan
+helyen dolgozó állomásokat fogja meg — pl. FT8 a 7074 helyett 7043-on, vagy egy
+DXpedíció 14090-en. Minden ide számít, ami kívül esik a szokásos
+_dial … dial + 3 kHz_ ablakokon. A módot a spot kommentjéből olvassa ki (`FT8`,
+`FT4`, `F/H`, `MSHV`), ezért az ezek nélküli spotot nem veszi észre. Az ilyen
+spotoknál a „Megerősítve legalább” a ±3 kHz-en belüli jelentéseket számolja.
+
 A szabályok az egy-nyitva **akkordeont** használják; egy szabály hozzáadása csak
 az újat nyitja meg.
 

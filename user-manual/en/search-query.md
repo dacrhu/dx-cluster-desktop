@@ -47,12 +47,13 @@ section 3 below.
 
 ### Flags
 
-Three bare keywords are **flags**, not text searches:
+These bare keywords are **flags**, not text searches:
 
 | Flag                               | Matches                                                                                                                                |
 | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | `skimmer`                          | only skimmer / RBN-type spots                                                                                                          |
 | `grey` (or `greyline`, `grayline`) | the DX station is in its sunrise/sunset grey-line zone **right now** (fixed ±9° — it does not follow the Map's grey-line width slider) |
+| `offdial`                          | FT8 / FT4 away from the usual dial frequencies (outside every _dial … dial + 3 kHz_ window), read from the comment                     |
 
 ---
 

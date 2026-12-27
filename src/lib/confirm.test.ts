@@ -22,6 +22,12 @@ describe("filterConfirmed", () => {
 });
 
 describe("spotterCountFor", () => {
+  it("widens to a window when asked", () => {
+    const spots = [sp("HA5XX", "A", 14090)];
+    expect(spotterCountFor(spots, "HA5XX", 14092, "B")).toBe(1);
+    expect(spotterCountFor(spots, "HA5XX", 14092, "B", 3)).toBe(2);
+  });
+
   it("includes the incoming spotter", () => {
     expect(spotterCountFor([sp("HA5XX", "A")], "HA5XX", 14025, "B")).toBe(2);
     expect(spotterCountFor([sp("HA5XX", "A")], "HA5XX", 14025, "A")).toBe(1);

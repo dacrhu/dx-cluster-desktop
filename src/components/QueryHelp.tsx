@@ -78,6 +78,7 @@ export function QueryHelp() {
           {row(tr("qh.bareWord"), tr("qh.bare"))}
           {row("skimmer", tr("qh.skimmer"))}
           {row("grey", tr("qh.grey"))}
+          {row("offdial", tr("qh.offdial"))}
 
           <h4>{tr("qh.hCombine")}</h4>
           {row(tr("qh.spaceWord"), tr("qh.and"))}

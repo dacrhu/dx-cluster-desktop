@@ -48,12 +48,13 @@ a lenti 3. szakaszban.
 
 ### Kapcsolók
 
-Három szabad kulcsszó **kapcsoló**, nem szövegkeresés:
+Ezek a szabad kulcsszavak **kapcsolók**, nem szövegkeresés:
 
 | Kapcsoló                             | Amire illeszkedik                                                                                                                       |
 | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
 | `skimmer`                            | csak skimmer / RBN-típusú spotok                                                                                                        |
 | `grey` (vagy `greyline`, `grayline`) | a DX-állomás **épp most** a napkelte/napnyugta szürkületi zónájában van (fix ±9° — nem követi a Térkép szürkületi-szélesség csúszkáját) |
+| `offdial`                            | FT8 / FT4 a szokásos dial frekvenciáktól távol (minden _dial … dial + 3 kHz_ ablakon kívül), a komment alapján                          |
 
 ---
 

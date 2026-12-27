@@ -57,6 +57,13 @@ löst `HA5XX` auch bei `HA5XX/P` aus) — im Gegensatz zum Präfix-Feld löst
 Stationsliste (Diplome, eine benötigte DXCC-Liste); für alles Offene das
 Präfix-Feld oder die erweiterte Abfrage.
 
+**Nur FT8/FT4 abseits der üblichen Frequenzen** erfasst Stationen, die an
+ungewöhnlicher Stelle arbeiten — z. B. FT8 auf 7043 statt 7074 oder eine
+DXpedition auf 14090. Alles außerhalb jedes üblichen Fensters
+_Dial … Dial + 3 kHz_ zählt. Die Betriebsart stammt aus dem Spot-Kommentar
+(`FT8`, `FT4`, `F/H`, `MSHV`); Spots ohne eines davon werden nicht erkannt. Für
+solche Spots zählt „Bestätigt von mindestens“ die Meldungen innerhalb ±3 kHz.
+
 Die Regeln verwenden das Ein-offen-**Akkordeon**; eine Regel hinzuzufügen öffnet
 nur die neue.
 

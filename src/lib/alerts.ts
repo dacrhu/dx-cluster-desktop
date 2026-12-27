@@ -1,5 +1,6 @@
 import { t } from "@/i18n";
 import { baseCall } from "./grid";
+import { isOffDial } from "./offdial";
 import { compileQuery, type SpotPredicate } from "./query";
 import type { EnrichedSpot, Mode } from "./types";
 
@@ -26,6 +27,8 @@ export interface AlertRule {
   /** Optional advanced query — the same mini-language as the Spots search box
    *  (`re:/MM$`, `age<15`, `dx:HA OR dx:OM`, …). ANDed with the fields above. */
   query?: string;
+  /** Only FT8/FT4 spots away from the usual dial frequencies (`isOffDial`). */
+  offDial?: boolean;
   /** Only fire once this many distinct spotters reported the station (±0.5 kHz).
    *  Undefined / 1 = no requirement. Not a condition on its own. */
   minSpotters?: number;
@@ -56,6 +59,7 @@ export function emptyAlert(): AlertRule {
     continents: [],
     matchSpotter: false,
     query: "",
+    offDial: false,
     minSpotters: 1,
   };
 }
@@ -88,6 +92,7 @@ export function describeAlert(rule: AlertRule): string {
     parts.push(t("alerts.desc.cont", { side, v: rule.continents.join(" / ") }));
   if (rule.bands.length) parts.push(t("alerts.desc.band", { v: rule.bands.join(" / ") }));
   if (rule.modes.length) parts.push(t("alerts.desc.mode", { v: rule.modes.join(" / ") }));
+  if (rule.offDial) parts.push(t("alerts.desc.offDial"));
   if (rule.query?.trim()) parts.push(t("alerts.desc.query", { v: rule.query.trim() }));
   if (parts.length === 0) return t("alerts.desc.never");
   if ((rule.minSpotters ?? 1) > 1)
@@ -129,6 +134,7 @@ export function alertMatches(
     rule.bands.length ||
     rule.modes.length ||
     rule.continents.length ||
+    rule.offDial ||
     query.length;
   if (!hasCond) return false;
 
@@ -141,6 +147,7 @@ export function alertMatches(
   if (rule.continents.length && !rule.continents.some((k) => up(k) === up(info?.continent)))
     return false;
   if (maxKm > 0 && !(spot.by?.distance_km != null && spot.by.distance_km <= maxKm)) return false;
+  if (rule.offDial && !isOffDial(spot)) return false;
   if (query && !rulePredicate(query)(spot)) return false;
   // `spotterCount` undefined = caller doesn't know (requirement skipped).
   if ((rule.minSpotters ?? 1) > 1 && spotterCount !== undefined && spotterCount < rule.minSpotters!)

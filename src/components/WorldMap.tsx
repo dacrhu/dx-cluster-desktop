@@ -22,7 +22,7 @@ import { feature, mesh } from "topojson-client";
 import worldUrl from "@/assets/countries-110m.json?url";
 import { matchingAlert } from "@/lib/alerts";
 import { useAlertSpotterCounts } from "@/lib/alertCounts";
-import { spotKey } from "@/lib/confirm";
+import { clampView, MAX_ZOOM, minZoom, type MapFrame } from "@/lib/mapView";
 import { modeClass, modeLabel } from "@/lib/mode";
 import { spotLonLat, type LonLat } from "@/lib/grid";
 import { antipode, inGreyline, subsolarPoint } from "@/lib/grayline";
@@ -209,10 +209,13 @@ export const WorldMap = memo(function WorldMap({
       const rect = el.getBoundingClientRect();
       const mx = e.clientX - rect.left;
       const my = e.clientY - rect.top;
+      const frame = frameRef.current;
+      if (!frame) return;
       setView((v) => {
-        const k = clamp(v.k * (e.deltaY < 0 ? 1.2 : 1 / 1.2), 0.7, 600);
+        const lo = minZoom(frame);
+        const k = clamp(v.k * (e.deltaY < 0 ? 1.2 : 1 / 1.2), lo, Math.max(lo, MAX_ZOOM));
         const s = k / v.k;
-        return { k, x: mx - s * (mx - v.x), y: my - s * (my - v.y) };
+        return clampView({ k, x: mx - s * (mx - v.x), y: my - s * (my - v.y) }, frame);
       });
     };
     el.addEventListener("wheel", onWheel, { passive: false });
@@ -247,6 +250,21 @@ export const WorldMap = memo(function WorldMap({
   }, [ready, projectionKind, home, w, h]);
 
   const rawPath = useMemo(() => (projection ? geoPath(projection) : null), [projection]);
+
+  // Pan / zoom limits (`lib/mapView.ts`), re-applied when the window, the
+  // projection or the QTH changes (declared after the reset effect above).
+  const frameRef = useRef<MapFrame | null>(null);
+  useEffect(() => {
+    if (!rawPath) return;
+    const frame: MapFrame = {
+      bounds: rawPath.bounds({ type: "Sphere" } as GeoAny),
+      w,
+      h,
+      fit: projectionKind === "rect" ? "height" : "whole",
+    };
+    frameRef.current = frame;
+    setView((v) => clampView(v, frame));
+  }, [rawPath, w, h, projectionKind, homeKey]);
   const path = (obj: GeoAny): string | undefined => {
     if (!rawPath) return undefined;
     try {
@@ -611,13 +629,18 @@ export const WorldMap = memo(function WorldMap({
 
   function onPointerDown(e: PointerEvent) {
     if (e.button !== 0) return;
-    drag.current = { x: e.clientX - view.x, y: e.clientY - view.y };
+    drag.current = { x: e.clientX, y: e.clientY };
     (e.target as Element).setPointerCapture?.(e.pointerId);
   }
   function onPointerMove(e: PointerEvent) {
     const d = drag.current;
-    if (!d) return;
-    setView((v) => ({ ...v, x: e.clientX - d.x, y: e.clientY - d.y }));
+    const frame = frameRef.current;
+    if (!d || !frame) return;
+    // Incremental, so reversing at an edge moves the map straight away.
+    const dx = e.clientX - d.x;
+    const dy = e.clientY - d.y;
+    drag.current = { x: e.clientX, y: e.clientY };
+    setView((v) => clampView({ ...v, x: v.x + dx, y: v.y + dy }, frame));
   }
   function onPointerUp() {
     drag.current = null;
@@ -775,13 +798,7 @@ export const WorldMap = memo(function WorldMap({
 
             {spotMarks.map(({ s, xy }) => {
               const hit =
-                activeRules.length &&
-                matchingAlert(
-                  s,
-                  activeRules,
-                  alertMaxKm,
-                  spotterCounts?.get(spotKey(s.dx_call, s.freq_khz)),
-                );
+                activeRules.length && matchingAlert(s, activeRules, alertMaxKm, spotterCounts?.(s));
               const cls = `wm-spot ${modeClass(s.mode)}${s.is_skimmer ? " skimmer" : ""}${
                 hit ? " alert" : ""
               }${isGrey(s) ? " grey" : ""}${ageClass(s.received_at)}`;

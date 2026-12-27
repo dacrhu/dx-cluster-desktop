@@ -7,7 +7,7 @@ import { fmtAge, fmtUtc } from "@/lib/format";
 import { modeClass, modeLabel } from "@/lib/mode";
 import { beep, notify, ALERT_SOUNDS, type AlertSound } from "@/lib/notify";
 import { ALL_BANDS, ALL_CONTINENTS, ALL_MODES, type Mode } from "@/lib/types";
-import { Chips, CsvInput } from "@/components/fields";
+import { Chips, CsvInput, InfoTip } from "@/components/fields";
 import { QueryHelp } from "@/components/QueryHelp";
 import { useNowTick, toggleIn } from "@/lib/util";
 import { memo, useState } from "react";
@@ -276,7 +276,7 @@ export const AlertsPanel = memo(function AlertsPanel({ onGoToSpots }: { onGoToSp
                     </div>
 
                     {open && (
-                      <div className="rule-body">
+                      <div className="rule-body alert-form">
                         <div className="row">
                           <label className="grow">
                             {tr("alerts.ruleName")}
@@ -286,103 +286,129 @@ export const AlertsPanel = memo(function AlertsPanel({ onGoToSpots }: { onGoToSp
                               onChange={(e) => update(i, { label: e.target.value })}
                             />
                           </label>
-                          <label className="inline">
-                            <input
-                              type="checkbox"
-                              checked={a.matchSpotter}
-                              onChange={(e) => update(i, { matchSpotter: e.target.checked })}
+                        </div>
+
+                        <section className="form-sec">
+                          <div className="form-sec-head">
+                            <h4>{tr("alerts.secStation")}</h4>
+                            <label className="inline">
+                              <input
+                                type="checkbox"
+                                checked={a.matchSpotter}
+                                onChange={(e) => update(i, { matchSpotter: e.target.checked })}
+                              />
+                              {tr("alerts.matchSpotter")}
+                            </label>
+                          </div>
+                          <div className="form-grid">
+                            <CsvInput
+                              label={
+                                a.matchSpotter
+                                  ? tr("alerts.spotterPrefixes")
+                                  : tr("alerts.dxPrefixes")
+                              }
+                              value={a.calls}
+                              placeholder="HA, OM2, 9A"
+                              onChange={(v) => update(i, { calls: v })}
                             />
-                            {tr("alerts.matchSpotter")}
-                          </label>
-                        </div>
+                            <CsvInput
+                              label={
+                                a.matchSpotter
+                                  ? tr("alerts.spotterExactCalls")
+                                  : tr("alerts.dxExactCalls")
+                              }
+                              hint={tr("alerts.exactCallsHint")}
+                              value={a.exactCalls}
+                              placeholder="HA5XYZ, 9A1AA"
+                              onChange={(v) => update(i, { exactCalls: v })}
+                            />
+                            <CsvInput
+                              label={tr("alerts.dxcc")}
+                              value={a.dxcc}
+                              placeholder="HA, 3B9"
+                              onChange={(v) => update(i, { dxcc: v })}
+                            />
+                          </div>
+                          <div className="field">
+                            <span>{tr("alerts.continent")}</span>
+                            <Chips
+                              options={ALL_CONTINENTS}
+                              selected={a.continents}
+                              onToggle={(k) => update(i, { continents: toggleIn(a.continents, k) })}
+                            />
+                          </div>
+                        </section>
 
-                        <div className="row">
-                          <CsvInput
-                            label={
-                              a.matchSpotter
-                                ? tr("alerts.spotterPrefixes")
-                                : tr("alerts.dxPrefixes")
-                            }
-                            value={a.calls}
-                            placeholder="HA, OM2, 9A"
-                            onChange={(v) => update(i, { calls: v })}
-                          />
-                          <CsvInput
-                            label={tr("alerts.dxcc")}
-                            value={a.dxcc}
-                            placeholder="HA, 3B9"
-                            onChange={(v) => update(i, { dxcc: v })}
-                          />
-                        </div>
+                        <section className="form-sec">
+                          <div className="form-sec-head">
+                            <h4>{tr("alerts.secBandMode")}</h4>
+                          </div>
+                          <div className="field">
+                            <span>{tr("alerts.bands")}</span>
+                            <Chips
+                              options={ALL_BANDS}
+                              selected={a.bands}
+                              onToggle={(b) => update(i, { bands: toggleIn(a.bands, b) })}
+                            />
+                          </div>
+                          <div className="field">
+                            <span>{tr("alerts.modes")}</span>
+                            <Chips
+                              options={ALL_MODES}
+                              selected={a.modes}
+                              onToggle={(m) => update(i, { modes: toggleIn(a.modes, m as Mode) })}
+                            />
+                          </div>
+                          <div className="label-line">
+                            <label className="inline">
+                              <input
+                                type="checkbox"
+                                checked={a.offDial ?? false}
+                                onChange={(e) => update(i, { offDial: e.target.checked })}
+                              />
+                              {tr("alerts.offDial")}
+                            </label>
+                            <InfoTip text={tr("alerts.offDialHint")} />
+                          </div>
+                        </section>
 
-                        <div className="row">
-                          <CsvInput
-                            label={
-                              a.matchSpotter
-                                ? tr("alerts.spotterExactCalls")
-                                : tr("alerts.dxExactCalls")
-                            }
-                            value={a.exactCalls}
-                            placeholder="HA5XYZ, OM3ABC, 9A1AA"
-                            onChange={(v) => update(i, { exactCalls: v })}
-                          />
-                        </div>
-                        <p className="field-hint">{tr("alerts.exactCallsHint")}</p>
-
-                        <label className="grow">
-                          <span className="qh-label">
-                            {tr("alerts.query")}
-                            <QueryHelp />
-                          </span>
-                          <input
-                            className="mono"
-                            value={a.query ?? ""}
-                            placeholder={tr("alerts.queryPlaceholder")}
-                            spellCheck={false}
-                            onChange={(e) => update(i, { query: e.target.value })}
-                          />
-                          <span className="field-hint">{tr("alerts.queryHint")}</span>
-                        </label>
-
-                        <label className="inline">
-                          <span>{tr("alerts.minSpotters")}</span>
-                          <select
-                            value={a.minSpotters ?? 1}
-                            onChange={(e) => update(i, { minSpotters: Number(e.target.value) })}
-                          >
-                            {MIN_SPOTTERS_OPTIONS.map((v) => (
-                              <option key={v} value={v}>
-                                {v === 1 ? tr("confirm.off") : `≥ ${v}`}
-                              </option>
-                            ))}
-                          </select>
-                        </label>
-                        <p className="field-hint">{tr("alerts.minSpottersHint")}</p>
-
-                        <div className="field">
-                          <span>{tr("alerts.bands")}</span>
-                          <Chips
-                            options={ALL_BANDS}
-                            selected={a.bands}
-                            onToggle={(b) => update(i, { bands: toggleIn(a.bands, b) })}
-                          />
-                        </div>
-                        <div className="field">
-                          <span>{tr("alerts.modes")}</span>
-                          <Chips
-                            options={ALL_MODES}
-                            selected={a.modes}
-                            onToggle={(m) => update(i, { modes: toggleIn(a.modes, m as Mode) })}
-                          />
-                        </div>
-                        <div className="field">
-                          <span>{tr("alerts.continent")}</span>
-                          <Chips
-                            options={ALL_CONTINENTS}
-                            selected={a.continents}
-                            onToggle={(k) => update(i, { continents: toggleIn(a.continents, k) })}
-                          />
-                        </div>
+                        <section className="form-sec">
+                          <div className="form-sec-head">
+                            <h4>{tr("alerts.secMore")}</h4>
+                          </div>
+                          <div className="row">
+                            <label className="grow">
+                              <span className="label-line">
+                                {tr("alerts.query")}
+                                <InfoTip text={tr("alerts.queryHint")} />
+                                <QueryHelp />
+                              </span>
+                              <input
+                                className="mono"
+                                value={a.query ?? ""}
+                                placeholder={tr("alerts.queryPlaceholder")}
+                                spellCheck={false}
+                                onChange={(e) => update(i, { query: e.target.value })}
+                              />
+                            </label>
+                            <label>
+                              <span className="label-line">
+                                {tr("alerts.minSpotters")}
+                                <InfoTip text={tr("alerts.minSpottersHint")} />
+                              </span>
+                              <select
+                                value={a.minSpotters ?? 1}
+                                onChange={(e) => update(i, { minSpotters: Number(e.target.value) })}
+                              >
+                                {MIN_SPOTTERS_OPTIONS.map((v) => (
+                                  <option key={v} value={v}>
+                                    {v === 1 ? tr("confirm.off") : `≥ ${v}`}
+                                  </option>
+                                ))}
+                              </select>
+                            </label>
+                          </div>
+                        </section>
 
                         <code className="preview">
                           {tr("alerts.fires", { desc: describeAlert(a) })}

@@ -2170,6 +2170,59 @@ button.chip.active {
   padding: 6px 12px 12px;
   border-top: 1px solid var(--border);
 }
+/* Alert rule editor: grouped sections, capped width. */
+.rule-body.alert-form {
+  gap: 14px;
+  padding-top: 10px;
+}
+.alert-form > * {
+  width: 100%;
+  max-width: 900px;
+}
+.form-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.form-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.form-sec-head h4 {
+  margin: 0;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+.label-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 20px;
+}
+.info-tip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  border: 1px solid var(--text-muted);
+  border-radius: 50%;
+  font: italic 10px/1 serif;
+  color: var(--text-muted);
+  cursor: help;
+}
 .rule-tag {
   font-size: 10px;
   padding: 1px 5px;

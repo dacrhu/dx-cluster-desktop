@@ -1,3 +1,4 @@
+import { isOffDial, OFF_DIAL_WINDOW_KHZ } from "./offdial";
 import type { EnrichedSpot } from "./types";
 
 /** Valid values of the "confirmed by N spotters" threshold; 1 = off. */
@@ -32,18 +33,36 @@ export function filterConfirmed(spots: EnrichedSpot[], min: number): EnrichedSpo
 }
 
 /** Distinct spotters (incl. `spotter` itself — the spot being checked may not be
- *  in `spots` yet) that reported `call` within ~0.5 kHz of `freqKhz`. */
+ *  in `spots` yet) that reported `call` within ~0.5 kHz of `freqKhz`, or within
+ *  `windowKhz` when given. */
 export function spotterCountFor(
   spots: EnrichedSpot[],
   call: string,
   freqKhz: number,
   spotter: string,
+  windowKhz?: number,
 ): number {
   const key = spotKey(call, freqKhz);
   const set = new Set<string>([spotter.toUpperCase()]);
+  const dx = call.toUpperCase();
   for (const s of spots) {
-    if (spotKey(s.dx_call, s.freq_khz) === key)
-      set.add((s.spotter_base || s.spotter).toUpperCase());
+    const near =
+      windowKhz === undefined
+        ? spotKey(s.dx_call, s.freq_khz) === key
+        : s.dx_call.toUpperCase() === dx && Math.abs(s.freq_khz - freqKhz) <= windowKhz;
+    if (near) set.add((s.spotter_base || s.spotter).toUpperCase());
   }
   return set.size;
+}
+
+/** `spotterCountFor` for an alert rule's "confirmed by N": off-dial FT8/FT4
+ *  reports scatter over the audio passband, so they get a wider window. */
+export function alertSpotterCount(spots: EnrichedSpot[], s: EnrichedSpot): number {
+  return spotterCountFor(
+    spots,
+    s.dx_call,
+    s.freq_khz,
+    s.spotter_base || s.spotter,
+    isOffDial(s) ? OFF_DIAL_WINDOW_KHZ : undefined,
+  );
 }
