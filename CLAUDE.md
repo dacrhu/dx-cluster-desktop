@@ -766,13 +766,17 @@ _not_ cluster transports (hardware / local-IPC).
   lane is empty; freq only, no mode change (`onBandSelect` → `ipc.rigSet`).
 - **Spots table** shows a frozen snapshot while scrolled away from the top
   (`frozen` state, like `RawConsolePanel`'s `stick`), so incoming spots never
-  move what you're reading; the `.console-jump` pill (top) sets `snapTop` then
-  unfreezes, and a one-shot `useLayoutEffect` snaps `scrollTop` to 0 on that
-  transition — after which the natural top-anchored render keeps the newest in
-  view (no continuous forcing). An 8 px scroll dead-zone stops jitter flipping
-  the state; a big snapshot/live divergence (search changed) auto-unfreezes.
+  move what you're reading. Left / right click on a row freezes too and keeps
+  that row `selected` — through popover close and scrolling back to the top —
+  until `release()`: the `.console-jump` pill, Escape (with a popover / menu
+  open it only closes that) or a changed search / filter. `release()` sets
+  `snapTop`, and a one-shot `useLayoutEffect` snaps `scrollTop` to 0 — after
+  which the natural top-anchored render keeps the newest in view (no continuous
+  forcing). An 8 px scroll dead-zone stops jitter flipping the state.
   `catFollow` scrolls the table to + tints the row nearest
-  `store.followFreqKhz`.
+  `store.followFreqKhz` — only when that frequency changes, never because
+  incoming spots shifted the row's index (that undid the ↑ pill), and not while
+  a row is selected.
 - **Post-spot frequency follows the VFO.** While CAT is connected the
   `SpotsPanel` post-a-spot `kHz` field mirrors `store.rigVfo` (a `freqEdited`
   ref stops that the moment the operator types in it, or picks a spot via

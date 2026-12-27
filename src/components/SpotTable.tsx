@@ -4,6 +4,7 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 import { useT } from "@/i18n";
 import { useNowTick } from "@/lib/util";
 import { useCluster } from "@/store/useCluster";
+import { useShallow } from "zustand/react/shallow";
 import { matchingAlert } from "@/lib/alerts";
 import { useAlertSpotterCounts } from "@/lib/alertCounts";
 import { spotKey } from "@/lib/confirm";
@@ -44,18 +45,57 @@ export function SpotTable({ spots, actions }: { spots: EnrichedSpot[]; actions: 
 
   // While scrolled away from the top, freeze the list so incoming spots never
   // move what you're reading (like the raw console). `frozen` is the snapshot
-  // shown; `null` = live + auto-follow the newest.
+  // shown; `null` = live + auto-follow the newest. Clicking a spot freezes too
+  // and keeps it `selected`, until the ↑ pill or Escape releases the list.
   const [frozen, setFrozen] = useState<EnrichedSpot[] | null>(null);
+  const [selected, setSelected] = useState<EnrichedSpot["id"] | null>(null);
   const shown = frozen ?? spots;
 
-  // Drop a stale snapshot when the live list has diverged a lot (the search /
-  // filter changed) — a few spots ageing out is not enough to unfreeze.
+  // Snap to the very top once, right after releasing — then the natural
+  // top-anchored render keeps the newest spot in view without fighting the
+  // user's scroll.
+  const snapTop = useRef(false);
+  useLayoutEffect(() => {
+    if (!frozen && snapTop.current) {
+      snapTop.current = false;
+      if (parentRef.current) parentRef.current.scrollTop = 0;
+    }
+  }, [frozen]);
+
+  function release() {
+    snapTop.current = true;
+    setFrozen(null);
+    setSelected(null);
+  }
+
+  // A changed search / filter makes the snapshot stale.
+  const filterInputs = useCluster(
+    useShallow((s) => [
+      s.spotQuery,
+      s.spotBands,
+      s.spotModes,
+      s.spotShowSkimmer,
+      s.spotShowWsjtx,
+      s.spotMaxAgeMin,
+      s.spotMinSpotters,
+      s.filters,
+      s.filtersEnabled,
+    ]),
+  );
+  useEffect(release, [filterInputs]);
+
+  // Escape releases the list; with a popover / context menu open it only closes
+  // that. Capture phase: runs before the popover's own handler, so `pop` is
+  // still what the operator saw. Ignored while the Spots tab is hidden.
   useEffect(() => {
-    if (!frozen || frozen.length === 0) return;
-    const live = new Set(spots.map((s) => s.id));
-    const overlap = frozen.reduce((n, f) => n + (live.has(f.id) ? 1 : 0), 0);
-    if (overlap < frozen.length * 0.5) setFrozen(null);
-  }, [spots, frozen]);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || !parentRef.current?.offsetParent) return;
+      if (menu) setMenu(null);
+      else if (!pop) release();
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [pop, menu]);
 
   const rows = useVirtualizer({
     count: shown.length,
@@ -79,21 +119,18 @@ export function SpotTable({ spots, actions }: { spots: EnrichedSpot[]; actions: 
     return bestD <= 5 ? best : -1;
   }, [followFreqKhz, shown]);
 
+  // Scroll only when the radio moved: incoming spots also shift `nearIdx`, and
+  // re-scrolling then would drag the view back right after the ↑ pill.
+  const followedKhz = useRef<number | null>(null);
   useEffect(() => {
-    if (nearIdx >= 0) rows.scrollToIndex(nearIdx, { align: "center" });
+    if (followFreqKhz == null) followedKhz.current = null;
+    if (nearIdx < 0 || followFreqKhz === followedKhz.current) return;
+    followedKhz.current = followFreqKhz;
+    // A selected spot holds the view (e.g. while tuning to it).
+    if (selected != null) return;
+    rows.scrollToIndex(nearIdx, { align: "center" });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [nearIdx]);
-
-  // Snap to the very top once, right after unfreezing via the pill — then the
-  // natural top-anchored render keeps the newest spot in view without fighting
-  // the user's scroll.
-  const snapTop = useRef(false);
-  useLayoutEffect(() => {
-    if (!frozen && snapTop.current) {
-      snapTop.current = false;
-      if (parentRef.current) parentRef.current.scrollTop = 0;
-    }
-  }, [frozen]);
+  }, [nearIdx, followFreqKhz, selected]);
 
   function onScroll() {
     const el = parentRef.current;
@@ -101,7 +138,7 @@ export function SpotTable({ spots, actions }: { spots: EnrichedSpot[]; actions: 
     // 8 px dead-zone so browser/virtualizer scroll jitter at the top doesn't
     // flip the state.
     if (el.scrollTop <= 8) {
-      if (frozen) setFrozen(null);
+      if (frozen && selected == null) setFrozen(null);
     } else if (!frozen) {
       setFrozen(spots);
     }
@@ -113,7 +150,13 @@ export function SpotTable({ spots, actions }: { spots: EnrichedSpot[]; actions: 
       })()
     : 0;
 
+  function select(s: EnrichedSpot) {
+    setFrozen(shown);
+    setSelected(s.id);
+  }
+
   function openRow(e: React.MouseEvent, s: EnrichedSpot) {
+    select(s);
     setMenu(null);
     setPop({ x: e.clientX, y: e.clientY, spot: s });
   }
@@ -151,12 +194,15 @@ export function SpotTable({ spots, actions }: { spots: EnrichedSpot[]; actions: 
                 key={s.id}
                 className={`spot-row actionable${s.is_skimmer ? " skimmer" : ""}${
                   hit ? " alert-hit" : ""
-                }${vi.index === nearIdx ? " radio-near" : ""}`}
+                }${vi.index === nearIdx ? " radio-near" : ""}${
+                  s.id === selected ? " selected" : ""
+                }`}
                 style={{ transform: `translateY(${vi.start}px)` }}
                 title={hit ? hit.label || tr("alerts.title") : undefined}
                 onClick={(e) => openRow(e, s)}
                 onContextMenu={(e) => {
                   e.preventDefault();
+                  select(s);
                   setPop(null);
                   setMenu({ x: e.clientX, y: e.clientY, spot: s });
                 }}
@@ -186,14 +232,7 @@ export function SpotTable({ spots, actions }: { spots: EnrichedSpot[]; actions: 
         </div>
       </div>
       {frozen && (
-        <button
-          className="console-jump"
-          title={tr("spots.jumpLatest")}
-          onClick={() => {
-            snapTop.current = true;
-            setFrozen(null);
-          }}
-        >
+        <button className="console-jump" title={tr("spots.jumpLatest")} onClick={release}>
           ↑ {pending > 0 ? pending : ""}
         </button>
       )}

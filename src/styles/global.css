@@ -981,6 +981,12 @@ button.chip.active {
 .spot-row.actionable {
   cursor: pointer;
 }
+/* Outline, so it stays visible on top of the alert / radio tints. */
+.spot-row.selected {
+  background: var(--row-hover);
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
 .spot-row.skimmer {
   color: var(--text-muted);
 }
