@@ -12,6 +12,11 @@ every entry should already read the way it will appear there.
 
 ## [Unreleased]
 
+## [1.13.2] - 2026-12-27
+
+- Spots: with "follow radio" on, the ↑ button now really releases the list — new spots no longer drag it back to the radio's frequency; it only follows when the radio moves.
+- Spots: clicking a spot selects it and holds the list there, also after the popup closes; the ↑ button or Esc releases it.
+
 ## [1.13.1] - 2026-12-09
 
 - Map: switching the time-zone layer off now hides its bands and lines too (only the labels vanished before).
