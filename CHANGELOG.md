@@ -12,6 +12,8 @@ every entry should already read the way it will appear there.
 
 ## [Unreleased]
 
+- 40 m: a spot without a mode in its comment is now guessed as digital only up to 7060 kHz (was 7090), so phone spots such as 7088.5 show as SSB.
+
 ## [1.14.2] - 2026-12-27
 
 - Alerts / `offdial`: FT8/FT4 within 4 kHz of a usual frequency is no longer flagged — some skimmers report a few kHz low (e.g. 3570 for 3573).
