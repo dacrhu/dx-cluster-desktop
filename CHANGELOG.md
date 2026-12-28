@@ -12,6 +12,8 @@ every entry should already read the way it will appear there.
 
 ## [Unreleased]
 
+## [1.14.3] - 2026-12-28
+
 - 40 m: a spot without a mode in its comment is now guessed as digital only up to 7060 kHz (was 7090), so phone spots such as 7088.5 show as SSB.
 
 ## [1.14.2] - 2026-12-27
