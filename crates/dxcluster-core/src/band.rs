@@ -242,7 +242,7 @@ fn submode_by_freq(label: &str, khz: f64, low: f64) -> Mode {
     let hf = match label {
         "160m" => Some((1838.0, 1843.0)),
         "80m" => Some((3580.0, 3620.0)),
-        "40m" => Some((7040.0, 7090.0)),
+        "40m" => Some((7040.0, 7060.0)),
         "30m" => Some((10130.0, 10150.0)),
         "20m" => Some((14070.0, 14099.0)),
         "17m" => Some((18095.0, 18109.0)),
@@ -327,7 +327,8 @@ mod tests {
         assert_eq!(guess_mode(14250.0, ""), Mode::Ssb);
         // 40m CW extends to ~7040 — a 7034 SOTA spot is CW, not digi.
         assert_eq!(guess_mode(7034.0, "SOTA"), Mode::Cw);
-        assert_eq!(guess_mode(7060.0, ""), Mode::Digi);
+        assert_eq!(guess_mode(7050.0, ""), Mode::Digi);
+        assert_eq!(guess_mode(7088.5, "yota 51"), Mode::Ssb);
         assert_eq!(guess_mode(7120.0, ""), Mode::Ssb);
     }
 }

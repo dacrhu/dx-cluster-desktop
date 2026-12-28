@@ -17,7 +17,7 @@ export const BANDMAP_BANDS: BandmapBand[] = [
   { label: "160m", lowKhz: 1800, highKhz: 2000, cwToKhz: 1838, digiToKhz: 1843 },
   { label: "80m", lowKhz: 3500, highKhz: 4000, cwToKhz: 3580, digiToKhz: 3620 },
   { label: "60m", lowKhz: 5250, highKhz: 5450, cwToKhz: 5250, digiToKhz: 5450 },
-  { label: "40m", lowKhz: 7000, highKhz: 7300, cwToKhz: 7040, digiToKhz: 7090 },
+  { label: "40m", lowKhz: 7000, highKhz: 7300, cwToKhz: 7040, digiToKhz: 7060 },
   { label: "30m", lowKhz: 10100, highKhz: 10150, cwToKhz: 10130, digiToKhz: 10150 },
   { label: "20m", lowKhz: 14000, highKhz: 14350, cwToKhz: 14070, digiToKhz: 14099 },
   { label: "17m", lowKhz: 18068, highKhz: 18168, cwToKhz: 18095, digiToKhz: 18109 },
